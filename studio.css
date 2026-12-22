@@ -1076,10 +1076,13 @@ input, select, textarea { display: block; width: 100%; margin-top: 7px; padding:
 .hf-sticky {
   position: sticky;
   top: 0;
+  height: 100svh;
   height: 100dvh;
   width: 100%;
   overflow: hidden;
   background: #0e0b0d;
+  contain: layout paint style;
+  transform: translate3d(0, 0, 0);
 }
 /* Subtle 35mm cinema grain + seamless obsidian bottom handoff into #story3d */
 .hf-sticky::after {
@@ -1156,6 +1159,8 @@ input, select, textarea { display: block; width: 100%; margin-top: 7px; padding:
   height: 100%;
   display: block;
   z-index: 0;
+  will-change: contents;
+  transform: translate3d(0, 0, 0);
 }
 .hf-scrim {
   position: absolute;
@@ -1356,9 +1361,13 @@ input, select, textarea { display: block; width: 100%; margin-top: 7px; padding:
   100% { transform: translateY(200%); }
 }
 @media (max-width: 768px) {
-  .hero-film { height: 460vh; }
+  .hero-film { height: 340vh; }
+  .hf-sticky { height: 100svh; }
+  .hf-sticky::after { background: linear-gradient(180deg, transparent 84%, rgba(22, 7, 10, 0.85) 100%); }
+  .hf-warm-wash { display: none; }
+  .hf-scene h1, .hf-scene h2 { text-shadow: none; }
   .hf-scroll-cue { display: none; }
-  .hf-scene { max-width: 100%; bottom: 14px; }
+  .hf-scene { max-width: 100%; bottom: 14px; transition: opacity 0.35s ease, transform 0.35s ease; }
   .hf-dots { display: none; }
 }
 
