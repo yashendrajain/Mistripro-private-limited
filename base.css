@@ -7,10 +7,10 @@
 
 :root {
   /* Light Editorial Canvas (Sphere × MaxiBestOf) */
-  --paper: #f6f5f0;
-  --paper-soft: #efede6;
+  --paper: #fff;
+  --paper-soft: #f2f5fa;
   --surface: #ffffff;
-  --surface-muted: #ebe8df;
+  --surface-muted: #e6ecf6;
   --ink: #0d0e11;
   --ink-soft: #30343c;
   --muted: #565b66;
@@ -18,7 +18,7 @@
   --line-strong: rgba(13, 14, 17, 0.2);
 
   /* Obsidian Dark Surfaces (Annnimate × Afternow) */
-  --obsidian: #090a0c;
+  --obsidian: #081325;
   --obsidian-2: #111317;
   --obsidian-3: #181b21;
   --dark-ink: #f4f3ee;
@@ -27,14 +27,14 @@
   --dark-line-strong: rgba(255, 255, 255, 0.2);
 
   /* Curated Accents (MaxiBestOf × Annnimate × Sphere) */
-  --accent: #ff4d1c;       /* Signal Vermilion — MistriPro & Annnimate wireframes */
-  --accent-deep: #dc3a0e;
-  --petrol: #163c46;       /* Sphere petrol slate */
+  --accent: #2854f5;       /* Cobalt — MistriPro & Annnimate wireframes */
+  --accent-deep: #163fe2;
+  --petrol: #183560;       /* Sphere petrol slate */
   --petrol-soft: #8fa6ad;
   --emerald: #12b76a;      /* Live availability / verification signal */
-  --butter: #ffe38b;
-  --lavender: #d9d4fb;     /* Afternow reveal band */
-  --coral: #f16a52;        /* Afternow reveal band */
+  --butter: #d2e3ff;
+  --lavender: #e1e7ff;     /* Afternow reveal band */
+  --coral: #325ceb;        /* Afternow reveal band */
   --cobalt: #1849d6;       /* Subtle link/device harmony with 3D model */
   --indigo: #5036e8;       /* Afternow feature card */
 
@@ -243,7 +243,7 @@ p a {
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(255, 77, 28, 0.16);
+  box-shadow: 0 0 0 4px rgba(53, 102, 255, 0.16);
   flex-shrink: 0;
 }
 
@@ -466,7 +466,7 @@ header.site-header.is-scrolled {
   text-transform: uppercase;
   padding: 3px 7px;
   border-radius: 999px;
-  background: rgba(255, 77, 28, 0.12);
+  background: rgba(53, 102, 255, 0.12);
   color: var(--accent-deep);
   margin-left: 2px;
 }
@@ -804,7 +804,7 @@ header.site-header.is-scrolled {
   text-transform: uppercase;
   transform: translate(-50%, -50%) scale(0.4);
   opacity: 0;
-  box-shadow: 0 12px 30px rgba(255, 77, 28, 0.35);
+  box-shadow: 0 12px 30px rgba(53, 102, 255, 0.35);
   transition: background 0.2s, padding 0.2s;
 }
 .drag-cursor.is-down {

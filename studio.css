@@ -62,7 +62,7 @@
   flex-direction: column;
   justify-content: center;
   background:
-    radial-gradient(ellipse 60% 55% at 76% 32%, rgba(255, 77, 28, 0.09), transparent 62%),
+    radial-gradient(ellipse 60% 55% at 76% 32%, rgba(53, 102, 255, 0.09), transparent 62%),
     radial-gradient(ellipse 52% 48% at 18% 8%, rgba(22, 60, 70, 0.06), transparent 60%),
     linear-gradient(180deg, #faf9f5 0%, var(--paper) 100%);
   overflow: hidden;
@@ -231,7 +231,7 @@
   left: 54%;
   top: 3%;
   z-index: 1;
-  filter: drop-shadow(2px 8px 6px rgba(255, 77, 28, 0.3));
+  filter: drop-shadow(2px 8px 6px rgba(53, 102, 255, 0.3));
   animation: floatY 3.5s infinite ease-in-out;
   transition: opacity 0.3s;
 }
@@ -333,7 +333,7 @@
   padding-top: clamp(118px, 14vh, 170px);
   padding-bottom: clamp(56px, 7vh, 88px);
   background:
-    radial-gradient(ellipse 52% 48% at 78% 22%, rgba(255, 77, 28, 0.08), transparent 60%),
+    radial-gradient(ellipse 52% 48% at 78% 22%, rgba(53, 102, 255, 0.08), transparent 60%),
     linear-gradient(180deg, #faf9f5 0%, var(--paper) 100%);
   border-bottom: 1px solid var(--line);
   position: relative;
@@ -472,7 +472,7 @@
   color: var(--dark-muted);
 }
 .sphere-panel-petrol {
-  background: linear-gradient(155deg, #163c46 0%, #0d262d 100%);
+  background: linear-gradient(155deg, #183560 0%, #0d262d 100%);
   color: #fff;
   border-color: rgba(255, 255, 255, 0.08);
 }
@@ -656,7 +656,7 @@
   box-shadow: 0 0 0 5px rgba(18, 183, 106, 0.25);
 }
 .radar-dot.d1 { top: 28%; left: 32%; }
-.radar-dot.d2 { top: 62%; left: 68%; background: var(--accent); box-shadow: 0 0 0 5px rgba(255, 77, 28, 0.25); }
+.radar-dot.d2 { top: 62%; left: 68%; background: var(--accent); box-shadow: 0 0 0 5px rgba(53, 102, 255, 0.25); }
 .radar-dot.d3 { top: 34%; left: 74%; }
 @keyframes radarSpin {
   to { transform: rotate(360deg); }
@@ -732,7 +732,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 35%, rgba(255, 77, 28, 0.08), transparent 60%);
+  background: radial-gradient(circle at 50% 35%, rgba(53, 102, 255, 0.08), transparent 60%);
   opacity: 0;
   transition: opacity 0.45s;
   pointer-events: none;
@@ -769,8 +769,8 @@
   stroke-dasharray: 4 3;
 }
 .wire-art .iso-accent {
-  fill: rgba(255, 77, 28, 0.05);
-  stroke: #ff4d1c;
+  fill: rgba(53, 102, 255, 0.05);
+  stroke: #2854f5;
   stroke-width: 1.35;
   stroke-linejoin: round;
   transition: transform 0.55s var(--ease-osmo), fill 0.35s;
@@ -779,7 +779,7 @@
 }
 .wire-card:hover .iso-accent {
   transform: translateY(-7px);
-  fill: rgba(255, 77, 28, 0.14);
+  fill: rgba(53, 102, 255, 0.14);
 }
 .wire-card:hover .iso-base {
   stroke: rgba(255, 255, 255, 0.46);
@@ -1185,7 +1185,7 @@
   height: 12px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px rgba(255, 77, 28, 0.35);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px rgba(53, 102, 255, 0.35);
 }
 .events small {
   font-family: var(--font-mono);
@@ -1225,7 +1225,7 @@
 .founder-visual {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: linear-gradient(135deg, #101318 0%, #163c46 100%);
+  background: linear-gradient(135deg, #101318 0%, #183560 100%);
   overflow: hidden;
   display: flex;
   align-items: flex-start;
@@ -1387,7 +1387,7 @@
   height: min(76svh, 720px);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(circle at 50% 45%, rgba(255, 77, 28, 0.22), transparent 55%),
+    radial-gradient(circle at 50% 45%, rgba(53, 102, 255, 0.22), transparent 55%),
     repeating-radial-gradient(circle, rgba(255, 255, 255, 0.03) 0 46px, rgba(255, 255, 255, 0.09) 47px 48px),
     #111318;
   border: 1px solid var(--dark-line);

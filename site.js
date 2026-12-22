@@ -30,7 +30,7 @@ const ledgerData = {
     ['01', 'Skill & ID Verification', 'Unlock worker dashboard after approval', 'Onboarded', ''],
     ['02', 'Availability Control', 'Toggle online & answer alerts in 5 min', 'Online', ''],
     ['03', 'Job Inspection Flow', 'View photo, site pin & arrival code', 'Active', 'is-amber'],
-    ['04', 'Earnings & Academy', 'Track milestones & short skill lessons', 'Zero cut', ''],
+    ['04', 'Earnings & Academy', 'Track milestones & short skill lessons', 'Records', ''],
   ],
 }
 
@@ -59,7 +59,7 @@ if (page === 'index') {
       m.dataset.angle = (i * Math.PI) / 24
       m.dispatchEvent(new CustomEvent('rotate3d', { detail: tilt }))
       const src = frames[pos] || 'assets/town' + String(pos).padStart(2, '0') + '.webp'
-      if (!m.querySelector('canvas') || !pos) town.src = src
+      if ((!m.querySelector('canvas') || !pos) && town.getAttribute('src')!==src) town.src = src
       m.setAttribute('aria-valuenow', pos)
       m.setAttribute('aria-valuetext', pos * 7.5 + ' degrees')
       m.classList.toggle('turned', pos !== 0 || Math.abs(tilt) > 0.1)
@@ -181,7 +181,7 @@ if (page === 'mistripro') {
     paint: 'painter',
     hat: 'mason',
     ac: 'AC technician',
-    leaf: 'gardener',
+    leaf: 'gardener', steel:'steel fixer', tile:'tile', water:'waterproof',
   }
   if (search && Object.hasOwn(q, params.get('trade'))) {
     search.value = q[params.get('trade')]
@@ -205,7 +205,7 @@ if (page === 'mistripro') {
 
   // Tour walkthrough scroll sync
   all('[data-slide]').forEach((b) => {
-    b.onclick = () => $('#screen' + b.dataset.slide)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    b.onclick = () => $('#screen' + b.dataset.slide)?.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' })
   })
   const steps = all('.tour-captions article')
   const panels = all('.tour-frame')
