@@ -2,31 +2,221 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anekwa — Built by Skilled Hands</title>
-  <meta name="description" content="One story. Three chapters. Scroll to step inside Anekwa.">
-  <!-- Sharing preview. Once the site has its address, make og:image a full URL (https://…/assets/og.jpg) and add og:url: most messengers ignore relative paths -->
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Local skills, closer to you | Anekva</title>
+  <meta name="theme-color" content="#140f0a">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Anekwa — Built by Skilled Hands">
-  <meta property="og:description" content="One story. Three chapters. Scroll to step inside Anekwa.">
-  <meta property="og:image" content="assets/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0f0b08">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0b08'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23fbf8ee' stroke-opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23fbf8ee'/%3E%3C/svg%3E">
-  <link rel="preload" href="assets/fonts/cormorant-unicase-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/geist-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- ?v= makes the browser drop its cached copy: raise the number whenever a file changes -->
-  <link rel="stylesheet" href="css/style.css?v=16">
-  <link rel="stylesheet" href="css/hero3d-responsive.css?v=2">
-  <style>
-    /* Only this page: its scroll length, and the note for a browser without WebGL 2. */
-    .scroll { height: 1450vh; }
-    .no-gl { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; text-align: center; background: var(--ink); color: var(--paper-70); padding: 24px; }
-    .no-gl.is-on { display: grid; }
-  </style>
+  <meta property="og:title" content="Home | Anekva">
+  <meta property="og:image" content="https://anekva.com/assets/film/home.webp">
+  <meta name="description" content="Find a mason, electrician or plumber nearby with Mistri Pro by Anekva.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="film.css">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="exhibition.css">
 </head>
-<body class="is-loading">
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+<body data-page="index" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="index.html" class="brand-pill" aria-label="Anekva home"><img src="assets/mark.svg" alt="">anekva<span class="brand-tag">MistriPro</span></a>
+      <div class="nav-capsule">
+        <nav class="pill-nav" aria-label="Primary"><span class="nav-indicator" aria-hidden="true"></span><a href="index.html" aria-current="page">Home</a><a href="mistripro.html" >Solutions</a><a href="about.html" >About</a><a href="team.html" >Team</a><a href="blog.html" >Blog</a></nav>
+        <a class="btn nav-cta btn-magnetic" href="contact.html"><span class="btn-label"><span>Contact</span><span>Contact</span></span></a>
+        <button id="menuToggle" class="menu-dots-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay" type="button"><span class="dots-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <div id="progress" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="navOverlay" class="nav-overlay" aria-hidden="true" hidden role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="overlay-underlay"></div>
+    <div class="overlay-panel">
+      <div class="overlay-top"><a href="index.html" class="overlay-brand"><img src="assets/mark.svg" alt="">anekva</a><button id="menuClose" class="overlay-close" type="button">Close ✕</button></div>
+      <div class="overlay-body">
+        <div class="overlay-links"><div class="overlay-link-mask"><a class="overlay-link" href="index.html" aria-current="page" data-preview-img="assets/town00.webp" data-preview-title="Interactive 3D Story" data-preview-sub="Monument Hero · Monet 3D · MistriPro"><span><span class="ol-idx">01</span> &nbsp;Home</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="mistripro.html"  data-preview-img="assets/discover.webp" data-preview-title="MistriPro Platform" data-preview-sub="26 trades, crew planner & ₹99 visit"><span><span class="ol-idx">02</span> &nbsp;Solutions</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="about.html"  data-preview-img="assets/town39.webp" data-preview-title="Our Story & Timeline" data-preview-sub="Built in India · Nov–Dec 2026"><span><span class="ol-idx">03</span> &nbsp;About</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="team.html"  data-preview-img="assets/town15.webp" data-preview-title="Leadership & Principles" data-preview-sub="Jatin Jain & Vipin Jain"><span><span class="ol-idx">04</span> &nbsp;Team</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="blog.html"  data-preview-img="assets/town27.webp" data-preview-title="Field Notes" data-preview-sub="Practical guides for repairs & crews"><span><span class="ol-idx">05</span> &nbsp;Blog</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="contact.html"  data-preview-img="assets/town09.webp" data-preview-title="Start a Conversation" data-preview-sub="hello@anekva.com"><span><span class="ol-idx">06</span> &nbsp;Contact</span><span class="ol-arrow">↗</span></a></div></div>
+        <div class="overlay-preview"><div class="overlay-preview-frame"><img id="overlayPreviewImg" src="assets/town00.webp" alt=""></div><div class="overlay-preview-caption"><small id="overlayPreviewSub">Monument Hero · Monet 3D · MistriPro</small><strong id="overlayPreviewTitle">Interactive 3D Story</strong></div></div>
+      </div>
+      <div class="overlay-bottom">
+        <div class="overlay-meta-item"><small>Direct Contact</small><a href="mailto:hello@anekva.com">hello@anekva.com</a></div>
+        <div class="overlay-meta-item"><small>Records</small><a href="registration.html">Udyam</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+        <div class="overlay-meta-item"><small>India · Live Time</small><span data-ist-clock class="mono">INDIA · IST</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell"><main id="main"><section id="film" aria-label="From building site to finished home">
+ <div class="film-stage">
+  <div class="hall">
+   <img class="room" src="assets/gallery.webp" fetchpriority="high" alt="">
+   <div class="canvas-frame">
+  <picture><source media="(max-width:760px)" srcset="assets/film/small/000.webp"><img fetchpriority="high" src="assets/film/wide/000.webp" alt="A view through an archway into a courtyard under construction"></picture>
+  <canvas aria-hidden="true"></canvas>
+  <div class="finished"><img src="assets/film/home.webp" alt="Completed home with a planted terrace and a courtyard pool"></div>
+   </div>
+  </div>
+  <div class="motes" aria-hidden="true"></div>
+  <div class="film-shade"></div>
+  <div class="film-copy opening">
+    <h1>The hands<br>behind home</h1>
+    <div class="invitation"><p>Find a mason, electrician or plumber in your neighbourhood with Mistri Pro.</p>
+    <a href="#preview">Explore the app ↗</a></div>
+  </div>
+  <div class="film-copy" hidden>
+    <h2>A wall begins<br>with a mason.</h2>
+    <p>Search by trade, see who’s nearby and arrange a visit to your site.</p>
+  </div>
+  <div class="film-copy" hidden>
+    <h2>Every detail<br>takes a trade.</h2>
+    <p>Bring in a carpenter for the doors, a painter for the walls or a crew for the whole house.</p>
+  </div>
+  <div class="film-copy" hidden>
+    <h2>Make it home.</h2>
+    <a class="film-link" href="#preview">Meet Mistri Pro ↓</a>
+  </div>
+  <nav class="plates" aria-label="Film chapters" hidden>
+   <button aria-label="Return to the gallery"><img src="assets/gallery.webp" alt=""></button>
+   <button aria-label="Visit the building site"><img src="assets/film/small/080.webp" alt=""></button>
+   <button aria-label="Meet the trades"><img src="assets/film/small/208.webp" alt=""></button>
+   <button aria-label="See the finished home"><img src="assets/film/home.webp" alt=""></button>
+  </nav>
+  <div class="film-controls">
+   <button type="button" class="step"><b>↓</b><span>Scroll to step inside</span></button>
+   <button type="button" class="sound" aria-label="Turn sound on" aria-pressed="false"><i aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i><span>Sound off</span></button>
+   <audio loop preload="none" src="assets/ambient.m4a"></audio>
+   <button type="button" class="replay" hidden>↺ Replay</button>
+  </div>
+  <div class="film-meter"><i></i></div>
+ </div>
+</section>
+<section id="preview">
+ <div class="demo-info">
+  <small>Mistri Pro</small>
+  <h2>Who do you need<br>today?</h2>
+  <div class="demo-options">
+   <button aria-pressed="true" data-screen="discover">Find a trade</button>
+   <button aria-pressed="false" data-screen="radar">Search nearby</button>
+   <button aria-pressed="false" data-screen="booking">Track a booking</button>
+   <button aria-pressed="false" data-screen="academy">Learn a skill</button>
+  </div>
+  <a class="film-link" href="mistripro.html">Explore Mistri Pro &nbsp; ↗</a>
+ </div>
+ <div class="demo-phone">
+  <div class="demo-glass"><div class="demo-time">9:41 <i></i> ▮▮▮</div>
+   <img src="assets/discover.webp" alt="Mistri Pro trade search" loading="lazy">
+   <p aria-live="polite">Choose a trade or search for the skill your project needs.</p>
+  </div>
+ </div>
+</section>
+<section class="story3d" id="story3d" aria-label="Interactive 3D MistriPro story">
+  <div class="story3d-sticky">
+    <canvas id="story3dCanvas" aria-hidden="true"></canvas>
+    <img class="story3d-fallback-img" src="assets/town00.webp" alt="MistriPro neighbourhood overview">
+    <div class="story3d-vignette" aria-hidden="true"></div>
+    <div class="story3d-content">
+      <div class="story3d-chapters">
+        <article class="story3d-chapter is-active">
+          <span class="story3d-step-tag">01 / The Street</span>
+          <h2>Two streets apart.<br><em class="serif">Still hard to meet.</em></h2>
+          <p>A leaking tap in one home, a skilled plumber two blocks away with a free afternoon. MistriPro bridges the last kilometre.</p>
+          
+        </article><article class="story3d-chapter ">
+          <span class="story3d-step-tag">02 / Discovery</span>
+          <h2>26 trades.<br><em class="serif">One clear search.</em></h2>
+          <p>Search in English, Hindi, Gujarati, Marathi or everyday Hinglish — from Raj Mistri and Beldar to AC tech and Mali.</p>
+          <a class="btn btn-citron btn-magnetic" href="mistripro.html#trades"><span class="btn-label"><span>Open chapter</span><span>Open chapter</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        </article><article class="story3d-chapter ">
+          <span class="story3d-step-tag">03 / Inspection</span>
+          <h2>₹99 books the visit.<br><em class="serif">Not the labour.</em></h2>
+          <p>Meet on site first. Inspect the real problem, ask questions and agree on materials and labour transparently in person.</p>
+          <a class="btn btn-citron btn-magnetic" href="mistripro.html#cost"><span class="btn-label"><span>Open chapter</span><span>Open chapter</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        </article><article class="story3d-chapter ">
+          <span class="story3d-step-tag">04 / Verification</span>
+          <h2>Codes at every<br><em class="serif">single milestone.</em></h2>
+          <p>Separate arrival, completion and cancellation codes give both the homeowner and worker peace of mind before paying.</p>
+          <a class="btn btn-citron btn-magnetic" href="mistripro.html#steps"><span class="btn-label"><span>Open chapter</span><span>Open chapter</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        </article><article class="story3d-chapter ">
+          <span class="story3d-step-tag">05 / Full Crew</span>
+          <h2>One repair or a<br><em class="serif">whole shift crew.</em></h2>
+          <p>Compose masons, helpers, carpenters and painters for hourly, half-day, full-day or multi-day construction projects.</p>
+          <a class="btn btn-citron btn-magnetic" href="mistripro.html#crew"><span class="btn-label"><span>Open chapter</span><span>Open chapter</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        </article>
+      </div>
+      <div class="story3d-nav" role="group" aria-label="Jump to story chapter">
+        <button type="button" data-story-dot="0" aria-pressed="true">The Street</button><button type="button" data-story-dot="1" aria-pressed="false">Discovery</button><button type="button" data-story-dot="2" aria-pressed="false">Inspection</button><button type="button" data-story-dot="3" aria-pressed="false">Verification</button><button type="button" data-story-dot="4" aria-pressed="false">Full Crew</button>
+      </div>
+    </div>
+    <div class="story3d-bar"><div class="story3d-bar-fill"></div></div>
+  </div>
+</section><div class="wrap-marquee" aria-label="Available trades">
+  <div class="marquee-track">
+    <div class="marquee-group"><span class="marquee-item"><i class="marquee-dot"></i>Electricians</span><span class="marquee-item"><i class="marquee-dot"></i>Plumbers</span><span class="marquee-item"><i class="marquee-dot"></i>Carpenters</span><span class="marquee-item"><i class="marquee-dot"></i>Painters</span><span class="marquee-item"><i class="marquee-dot"></i>Masons</span><span class="marquee-item"><i class="marquee-dot"></i>AC technicians</span><span class="marquee-item"><i class="marquee-dot"></i>Gardeners</span><span class="marquee-item"><i class="marquee-dot"></i>Steel Fixers</span><span class="marquee-item"><i class="marquee-dot"></i>Tile &amp; Marble</span><span class="marquee-item"><i class="marquee-dot"></i>Waterproofing</span></div><div class="marquee-group"><span class="marquee-item"><i class="marquee-dot"></i>Electricians</span><span class="marquee-item"><i class="marquee-dot"></i>Plumbers</span><span class="marquee-item"><i class="marquee-dot"></i>Carpenters</span><span class="marquee-item"><i class="marquee-dot"></i>Painters</span><span class="marquee-item"><i class="marquee-dot"></i>Masons</span><span class="marquee-item"><i class="marquee-dot"></i>AC technicians</span><span class="marquee-item"><i class="marquee-dot"></i>Gardeners</span><span class="marquee-item"><i class="marquee-dot"></i>Steel Fixers</span><span class="marquee-item"><i class="marquee-dot"></i>Tile &amp; Marble</span><span class="marquee-item"><i class="marquee-dot"></i>Waterproofing</span></div>
+  </div>
+</div><div class="wrap-ribbon" aria-hidden="true" aria-label="Available trades">
+  <div class="marquee-track">
+    <div class="marquee-group"><span class="marquee-item"><i class="marquee-dot"></i>Electricians</span><span class="marquee-item"><i class="marquee-dot"></i>Plumbers</span><span class="marquee-item"><i class="marquee-dot"></i>Carpenters</span><span class="marquee-item"><i class="marquee-dot"></i>Painters</span><span class="marquee-item"><i class="marquee-dot"></i>Masons</span><span class="marquee-item"><i class="marquee-dot"></i>AC technicians</span><span class="marquee-item"><i class="marquee-dot"></i>Gardeners</span><span class="marquee-item"><i class="marquee-dot"></i>Steel Fixers</span><span class="marquee-item"><i class="marquee-dot"></i>Tile &amp; Marble</span><span class="marquee-item"><i class="marquee-dot"></i>Waterproofing</span></div><div class="marquee-group"><span class="marquee-item"><i class="marquee-dot"></i>Electricians</span><span class="marquee-item"><i class="marquee-dot"></i>Plumbers</span><span class="marquee-item"><i class="marquee-dot"></i>Carpenters</span><span class="marquee-item"><i class="marquee-dot"></i>Painters</span><span class="marquee-item"><i class="marquee-dot"></i>Masons</span><span class="marquee-item"><i class="marquee-dot"></i>AC technicians</span><span class="marquee-item"><i class="marquee-dot"></i>Gardeners</span><span class="marquee-item"><i class="marquee-dot"></i>Steel Fixers</span><span class="marquee-item"><i class="marquee-dot"></i>Tile &amp; Marble</span><span class="marquee-item"><i class="marquee-dot"></i>Waterproofing</span></div>
+  </div>
+</div><section class="section" id="product"><div class="wrap">
+  <div class="section-head"><div><div class="eyebrow ">Inside MistriPro</div><h2>One street.<br><em class="serif">Two perspectives.</em></h2></div><p>See how the same job looks to the person booking it and the person doing the work.</p></div>
+  <div class="fine-grid">
+    <div class="fine-card fine-dark" data-reveal>
+      <span class="fine-tag"><i class="dot"></i> Booking preview</span>
+      <h3 style="color:#fff;font-size:clamp(26px,2.4vw,38px);margin-bottom:8px">Clear from request to invoice</h3>
+      <p>Choose a side to follow a booking.</p>
+      <div class="ledger-ui">
+        <div class="ledger-head"><span>Mistri Pro</span><div class="ledger-switcher"><button data-ledger-mode="customer" aria-pressed="true">Customer</button><button data-ledger-mode="worker" aria-pressed="false">Worker</button></div></div>
+        <div class="ledger-rows" id="ledgerRows">
+          <div class="ledger-row"><span class="ledger-step">01</span><div><span class="ledger-title">Trade Search &amp; Filter</span><span class="ledger-sub">26 categories + Hinglish keywords</span></div><span class="ledger-pill">Live</span></div>
+          <div class="ledger-row"><span class="ledger-step">02</span><div><span class="ledger-title">Inspection Booking</span><span class="ledger-sub">₹99 via Razorpay or MistriPro wallet</span></div><span class="ledger-pill is-amber">Verified</span></div>
+          <div class="ledger-row"><span class="ledger-step">03</span><div><span class="ledger-title">On-site Arrival Code</span><span class="ledger-sub">Agree scope &amp; labour directly on site</span></div><span class="ledger-pill">Protected</span></div>
+          <div class="ledger-row"><span class="ledger-step">04</span><div><span class="ledger-title">Completion &amp; PDF Invoice</span><span class="ledger-sub">Direct settlement &amp; worker rating</span></div><span class="ledger-pill">Ready</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fine-right-stack">
+      <div class="fine-card fine-emerald" data-reveal>
+        <span class="fine-tag">Live Radar</span>
+        <h3>See who’s online nearby</h3>
+        <p>Toggle between list and real-time neighbourhood radar.</p>
+        <div class="radar-visual" aria-hidden="true"><span class="radar-ring r1"></span><span class="radar-ring r2"></span><span class="radar-ring r3"></span><span class="radar-dot d1"></span><span class="radar-dot d2"></span><span class="radar-dot d3"></span></div>
+      </div>
+      <div class="fine-pair">
+        <a href="mistripro.html#cost" class="fine-card fine-citron" data-reveal><span class="fine-tag">Inspection</span><div class="fee-monument">₹99</div><p style="margin-top:10px;font-size:14px">For the visit. Agree labour separately.</p></a>
+        <div class="fine-card fine-lavender" data-reveal><span class="fine-tag">For Workers</span><h3>Your time, your call.</h3><button id="availabilityToggle" class="availability-toggle" aria-pressed="true" type="button"><span class="switch-track"><i></i></span><span>Online · accepting alerts</span></button></div>
+      </div>
+    </div>
+  </div>
+</div></section><section class="section smooothy-section surface-soft section-border" data-smooothy-root data-smooothy-auto tabindex="0" aria-label="Featured trades slider"><div class="wrap"><div class="section-head"><div><div class="eyebrow ">Craft Directory</div><h2>Built for every <em class="serif">local skill.</em></h2></div><div class="smooothy-controls"><span class="slider-idx" data-smooothy-index>01 / 08</span><button class="round-nav-btn" data-smooothy-prev aria-label="Previous trade"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="round-nav-btn" data-smooothy-next aria-label="Next trade"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div><div class="smooothy-track-wrap" data-cursor-label="DRAG"><div class="smooothy-track" data-smooothy-track><div class="smooothy-slide" data-smooothy-slide><a href="mistripro.html?trade=hat#trades" class="slide-card trade-slide-card"><div class="trade-slide-media"><img class="slide-parallax" loading="lazy" src="assets/town03.webp" alt="Masons & Raj Mistri"><span class="trade-slide-badge">Construction · 01</span></div><div class="trade-slide-body"><div><h3>Masons & Raj Mistri</h3><p>Brickwork, plastering, courtyard walls and renovation leads near your site.</p></div><div class="trade-slide-foot"><span>Explore trade</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></div></div></a></div><div class="smooothy-slide" data-smooothy-slide><a href="mistripro.html?trade=bolt#trades" class="slide-card trade-slide-card"><div class="trade-slide-media"><img class="slide-parallax" loading="lazy" src="assets/town09.webp" alt="Electricians"><span class="trade-slide-badge">Technical · 02</span></div><div class="trade-slide-body"><div><h3>Electricians</h3><p>Fault finding, wiring, DB boards, switches and quick home inspections.</p></div><div class="trade-slide-foot"><span>Explore trade</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></div></div></a></div><div class="smooothy-slide" data-smooothy-slide><a href="mistripro.html?trade=tool#trades" class="slide-card trade-slide-card"><div class="trade-slide-media"><img class="slide-parallax" loading="lazy" src="assets/town15.webp" alt="Plumbers"><span class="trade-slide-badge">Technical · 03</span></div><div class="trade-slide-body"><div><h3>Plumbers</h3><p>Leak repairs, concealed fittings, bathroom work and tank connections.</p></div><div class="trade-slide-foot"><span>Explore trade</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></div></div></a></div><div class="smooothy-slide" data-smooothy-slide><a href="mistripro.html?trade=hammer#trades" class="slide-card trade-slide-card"><div class="trade-slide-media"><img class="slide-parallax" loading="lazy" src="assets/town21.webp" alt="Carpenters"><span class="trade-slide-badge">Home & Site · 04</span></div><div class="trade-slide-body"><div><h3>Carpenters</h3><p>Furniture repairs, doors, locks, modular tweaks and shuttering crews.</p></div><div class="trade-slide-foot"><span>Explore trade</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></div></div></a></div><div class="smooothy-slide" data-smooothy-slide><a href="mistripro.html?trade=paint#trades" class="slide-card trade-slide-card"><div class="trade-slide-media"><img class="slide-parallax" loading="lazy" src="assets/town27.webp" alt="Wall Painters"><span class="trade-slide-badge">Finishing · 05</span></div><div class="trade-slide-body"><div><h3>Wall Painters</h3><p>Damp treatment, putty, interior refresh and exterior weather coats.</p></div><div class="trade-slide-foot"><span>Explore trade</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></div></div></a></div><div class="smooothy-slide" data-smooothy-slide><a href="mistripro.html?trade=ac#trades" class="slide-card trade-slide-card"><div class="trade-slide-media"><img class="slide-parallax" loading="lazy" src="assets/town32.webp" alt="AC Technicians"><span class="trade-slide-badge">Technical · 06</span></div><div class="trade-slide-body"><div><h3>AC Technicians</h3><p>Servicing, gas checks, installations and seasonal maintenance visits.</p></div><div class="trade-slide-foot"><span>Explore trade</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></div></div></a></div><div class="smooothy-slide" data-smooothy-slide><a href="mistripro.html?trade=leaf#trades" class="slide-card trade-slide-card"><div class="trade-slide-media"><img class="slide-parallax" loading="lazy" src="assets/town39.webp" alt="Gardeners (Mali)"><span class="trade-slide-badge">Outdoor · 07</span></div><div class="trade-slide-body"><div><h3>Gardeners (Mali)</h3><p>Balcony planters, lawn care, pruning and regular upkeep schedules.</p></div><div class="trade-slide-foot"><span>Explore trade</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></div></div></a></div><div class="smooothy-slide" data-smooothy-slide><a href="mistripro.html?trade=hat#trades" class="slide-card trade-slide-card"><div class="trade-slide-media"><img class="slide-parallax" loading="lazy" src="assets/town44.webp" alt="Steel & Concrete"><span class="trade-slide-badge">Crew · 08</span></div><div class="trade-slide-body"><div><h3>Steel & Concrete</h3><p>Assemble bar benders, helpers and RCC workers for multi-day pours.</p></div><div class="trade-slide-foot"><span>Explore trade</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></div></div></a></div></div></div><div class="smooothy-progress"><div class="smooothy-progress-fill" data-smooothy-bar></div></div></div></section><section class="section band"><canvas aria-hidden="true"></canvas><div class="wrap" data-reveal><div class="eyebrow ">Our approach</div><h2>A price agreed <em class="serif">in person.</em></h2><p>Book a site inspection, meet the worker and decide on the work together. Move your pointer across the field or tap to send a wave.</p><div class="flow-chips"><span>01 · ₹99 Visit</span><span>02 · Arrival Code</span><span>03 · In-Person Quote</span><span>04 · Close &amp; Invoice</span></div><a class="btn btn-citron btn-magnetic" href="mistripro.html"><span class="btn-label"><span>Follow a booking</span><span>Follow a booking</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div></section><section id="journey" class="section surface-soft section-border"><div class="wrap split-grid align-start"><div class="fix"><div class="eyebrow ">The Anekva timeline</div><h2>How we got<br><em class="serif">started.</em></h2><p style="margin-top:16px">Our starting point was a question. If the person who can do the job lives two streets away, why is finding them so hard?</p><div class="timeline-mini"><img loading="lazy" src="assets/town39.webp" alt="Neighbourhood seen from the other side"></div></div><div class="events"><article data-reveal><small>November 2026</small><h3>A local problem</h3><p>Work on MistriPro began in November. The first idea was simple: let someone describe a task, choose a trade and see who works nearby.</p></article><article data-reveal><small>Mid-November 2026</small><h3>From an idea to a screen</h3><p>Early designs explored the MistriPro identity and the first thing a customer would see. A trade picker made it possible to start without knowing a worker’s name.</p></article><article data-reveal><small>19 November 2026</small><h3>Both sides of a job</h3><p>By mid-November, the app had a customer view for finding a mason and following a visit. Workers had a separate view for alerts, jobs and training.</p></article><article data-reveal><small>1 December 2026</small><h3>Enterprise registration</h3><p>MISTRIPRO took its first formal step as an enterprise. The product was already taking shape, with separate experiences for customers and workers.</p></article><article data-reveal><small>December 2026</small><h3>Documenting the booking</h3><p>We documented the path from the inspection fee to the final invoice, including what happens if a customer declines the quote.</p></article><article data-reveal><small>18 December 2026</small><h3>Udyam registration</h3><p>MISTRIPRO was recorded as a micro enterprise in services under the Ministry of MSME’s Udyam registration system.</p></article><a class="plain" href="registration.html">View registration details <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section><section class="section" id="founders"><div class="wrap"><div class="section-head"><div><div class="eyebrow ">Leadership</div><h2>Meet the <em class="serif">co-founders.</em></h2></div><p>Jatin Jain and Vipin Jain started Anekva to make local hiring simpler for both sides.</p></div><div class="founders"><article class="founder-card " data-reveal><div class="founder-visual"><div class="founder-monogram">JJ</div><img loading="lazy" src="assets/town32.webp" alt=""></div><div class="founder-info"><div><h3>Jatin Jain</h3><small>Co-founder · Anekva</small></div><a href="contact.html?to=Jatin" aria-label="Contact Jatin Jain" class="circle-icon-btn icon-btn-magnetic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a></div></article><article class="founder-card is-second" data-reveal><div class="founder-visual"><div class="founder-monogram">VJ</div><img loading="lazy" src="assets/town15.webp" alt=""></div><div class="founder-info"><div><h3>Vipin Jain</h3><small>Co-founder · Anekva</small></div><a href="contact.html?to=Vipin" aria-label="Contact Vipin Jain" class="circle-icon-btn icon-btn-magnetic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a></div></article></div></div></section><section class="section smooothy-section surface-white section-border" data-smooothy-root tabindex="0" aria-label="Field notes slider"><div class="wrap"><div class="section-head"><div><div class="eyebrow ">From the journal</div><h2>Field <em class="serif">notes.</em></h2></div><div class="smooothy-controls"><span class="slider-idx" data-smooothy-index>01 / 04</span><button class="round-nav-btn" data-smooothy-prev aria-label="Previous article"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="round-nav-btn" data-smooothy-next aria-label="Next article"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div><div class="smooothy-track-wrap" data-cursor-label="SWIPE"><div class="smooothy-track" data-smooothy-track><div class="smooothy-slide" data-smooothy-slide><a href="blog.html#booking" class="slide-card story-card"><div class="story-media tone-lavender"><img class="slide-parallax" loading="lazy" src="assets/booking.webp" alt="What does the ₹99 booking fee cover?"><span class="story-go"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></div><div class="story-pills"><span>MistriPro</span><span>Guide</span></div><h3>What does the ₹99 booking fee cover?</h3><p>A guide to the inspection fee, the on-site quote and the final payment.</p></a></div><div class="smooothy-slide" data-smooothy-slide><a href="blog.html#job-brief" class="slide-card story-card"><div class="story-media tone-lime"><img class="slide-parallax" loading="lazy" src="assets/discover.webp" alt="A better way to describe a repair"><span class="story-go"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></div><div class="story-pills"><span>Home projects</span><span>Guide</span></div><h3>A better way to describe a repair</h3><p>Three details that help a tradesperson understand the job before they arrive.</p></a></div><div class="smooothy-slide" data-smooothy-slide><a href="blog.html#crew" class="slide-card story-card"><div class="story-media tone-vermilion"><img class="slide-parallax" loading="lazy" src="assets/radar.webp" alt="One worker or a whole crew?"><span class="story-go"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></div><div class="story-pills"><span>Construction</span><span>Guide</span></div><h3>One worker or a whole crew?</h3><p>How to plan the different skills and shifts a small building project needs.</p></a></div><div class="smooothy-slide" data-smooothy-slide><a href="blog.html#crew" class="slide-card story-card"><div class="story-media tone-citron"><img class="slide-parallax" loading="lazy" src="assets/academy.webp" alt="How MistriPro verifies every booking step"><span class="story-go"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></div><div class="story-pills"><span>Architecture</span><span>Guide</span></div><h3>How MistriPro verifies every booking step</h3><p>Arrival, quote, cancellation and completion codes explained clearly.</p></a></div></div></div><div class="smooothy-progress"><div class="smooothy-progress-fill" data-smooothy-bar></div></div><div style="margin-top:30px"><a class="plain" href="blog.html">Read all field notes <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section><section class="section section-border"><div class="wrap split-grid align-start"><div><div class="eyebrow ">Questions & answers</div><h2>Common questions</h2><a class="plain" href="contact.html">Ask the team <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div class="faq-list"><details class="faq-item"><summary>Can I book a crew?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-body"><p>Yes. Choose a mix of masons, helpers, carpenters, steel fixers, painters, electricians and plumbers. Plan by the hour, half day, full day or multiple days.</p></div></details><details class="faq-item"><summary>Which languages are supported?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-body"><p>English, Hindi, Gujarati and Marathi. You can also switch between customer and worker modes within one app.</p></div></details><details class="faq-item"><summary>Is MistriPro available in my area?<span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-body"><p>Contact Anekva with your city and locality to ask about access. Availability depends on the trade and workers online nearby.</p></div></details></div></div></section></main></div>
+
+  <div class="curtain-layers" aria-hidden="true"><div class="curtain-citron"></div><div class="curtain-vermilion"></div><div class="curtain-lavender"></div></div>
+
+  <footer class="mega-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-cta-head"><h2>Let’s build<br><em class="serif">what’s next.</em></h2><a class="btn btn-citron btn-magnetic" href="contact.html"><span class="btn-label"><span>Get in touch</span><span>Get in touch</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+        <form class="footer-newsletter" id="footerQuickForm"><small>Stay connected · MistriPro updates</small><div class="footer-input-row"><input name="email" type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Connect</button></div><p>Opens an email draft to <a href="mailto:hello@anekva.com">hello@anekva.com</a>. We respect your <a href="privacy.html">privacy policy</a>.</p></form>
+      </div>
+      <div class="footer-grid">
+        <div><small>Explore</small><a href="index.html">Home</a><a href="mistripro.html">Solutions</a><a href="about.html">About</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="contact.html">Contact us</a></div>
+        <div><small>Information</small><a href="terms.html">Terms & conditions</a><a href="privacy.html">Privacy policy</a><a href="copyright.html">Copyright & credits</a><a href="registration.html">Certificates & licences</a></div>
+        <div><small>MistriPro</small><a href="mistripro.html#tour">App Walkthrough</a><a href="mistripro.html#trades">26 Trade Directory</a><a href="mistripro.html#crew">Crew Planner</a><a href="mistripro.html#cost">₹99 Estimator</a></div>
+        <div><small>Enterprise</small><a href="mailto:hello@anekva.com">hello@anekva.com</a><a href="about.html#journey">Our timeline ↗</a><div class="footer-badge-udyam">UDYAM-RJ-23-0034341</div></div>
+      </div>
+      <div class="footer-word-wrap">
+        <div class="footer-legal-left"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><span>© 2026 Anekva · All rights reserved</span><a href="#top">Back to top ↑</a></div>
+        <div class="footer-mega-word" aria-hidden="true">ANEKVA<span>.</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="motion.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="film.js"></script><script defer src="story3d.js"></script>
+  <script defer src="scene.js"></script>
 </body>
 </html>

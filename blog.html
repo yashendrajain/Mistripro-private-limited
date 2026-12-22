@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blog | Anekva</title>
+  <meta name="theme-color" content="#140f0a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog | Anekva">
+  <meta property="og:image" content="https://anekva.com/assets/film/home.webp">
+  <meta name="description" content="Practical guides for planning a repair, hiring a crew and understanding MistriPro.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="studio.css">
+  
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="exhibition.css">
+</head>
+<body data-page="blog" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="index.html" class="brand-pill" aria-label="Anekva home"><img src="assets/mark.svg" alt="">anekva<span class="brand-tag">MistriPro</span></a>
+      <div class="nav-capsule">
+        <nav class="pill-nav" aria-label="Primary"><span class="nav-indicator" aria-hidden="true"></span><a href="index.html" >Home</a><a href="mistripro.html" >Solutions</a><a href="about.html" >About</a><a href="team.html" >Team</a><a href="blog.html" aria-current="page">Blog</a></nav>
+        <a class="btn nav-cta btn-magnetic" href="contact.html"><span class="btn-label"><span>Contact</span><span>Contact</span></span></a>
+        <button id="menuToggle" class="menu-dots-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay" type="button"><span class="dots-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+        <div id="progress" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
+  <div id="navOverlay" class="nav-overlay" aria-hidden="true" hidden role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="overlay-underlay"></div>
+    <div class="overlay-panel">
+      <div class="overlay-top"><a href="index.html" class="overlay-brand"><img src="assets/mark.svg" alt="">anekva</a><button id="menuClose" class="overlay-close" type="button">Close ✕</button></div>
+      <div class="overlay-body">
+        <div class="overlay-links"><div class="overlay-link-mask"><a class="overlay-link" href="index.html"  data-preview-img="assets/town00.webp" data-preview-title="Interactive 3D Story" data-preview-sub="Monument Hero · Monet 3D · MistriPro"><span><span class="ol-idx">01</span> &nbsp;Home</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="mistripro.html"  data-preview-img="assets/discover.webp" data-preview-title="MistriPro Platform" data-preview-sub="26 trades, crew planner & ₹99 visit"><span><span class="ol-idx">02</span> &nbsp;Solutions</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="about.html"  data-preview-img="assets/town39.webp" data-preview-title="Our Story & Timeline" data-preview-sub="Built in India · Nov–Dec 2026"><span><span class="ol-idx">03</span> &nbsp;About</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="team.html"  data-preview-img="assets/town15.webp" data-preview-title="Leadership & Principles" data-preview-sub="Jatin Jain & Vipin Jain"><span><span class="ol-idx">04</span> &nbsp;Team</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="blog.html" aria-current="page" data-preview-img="assets/town27.webp" data-preview-title="Field Notes" data-preview-sub="Practical guides for repairs & crews"><span><span class="ol-idx">05</span> &nbsp;Blog</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="contact.html"  data-preview-img="assets/town09.webp" data-preview-title="Start a Conversation" data-preview-sub="hello@anekva.com"><span><span class="ol-idx">06</span> &nbsp;Contact</span><span class="ol-arrow">↗</span></a></div></div>
+        <div class="overlay-preview"><div class="overlay-preview-frame"><img id="overlayPreviewImg" src="assets/town27.webp" alt=""></div><div class="overlay-preview-caption"><small id="overlayPreviewSub">Practical guides for repairs & crews</small><strong id="overlayPreviewTitle">Field Notes</strong></div></div>
+      </div>
+      <div class="overlay-bottom">
+        <div class="overlay-meta-item"><small>Direct Contact</small><a href="mailto:hello@anekva.com">hello@anekva.com</a></div>
+        <div class="overlay-meta-item"><small>Records</small><a href="registration.html">Udyam</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+        <div class="overlay-meta-item"><small>India · Live Time</small><span data-ist-clock class="mono">INDIA · IST</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell"><main id="main"><section class="inner-hero"><div class="wrap inner-hero-grid"><div><div class="eyebrow">Anekva journal</div><h1><span class="hero-line"><span>Field <em class="serif">notes.</em></span></span></h1><p class="hero-fade">Practical guides for planning a repair, hiring a crew and understanding MistriPro.</p><div class="hero-fade"><a class="btn btn-citron btn-magnetic" href="#guides"><span class="btn-label"><span>Browse guides</span><span>Browse guides</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div></div><div class="sculpt hero-fade" aria-hidden="true" data-kind="blog"><div class="fallback"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h14v7H3zM17 7h4v7h-10v3M10 17h2v5h-2z"/></svg></div></div></div></section><section id="guides" class="section"><div class="wrap"><div class="filters"><button data-filter="All" aria-pressed="true">All</button><button data-filter="MistriPro" aria-pressed="false">MistriPro</button><button data-filter="Home projects" aria-pressed="false">Home projects</button><button data-filter="Construction" aria-pressed="false">Construction</button></div><div class="blog-grid"><a href="blog.html#booking" data-tag="MistriPro" class="story-card" data-reveal><div class="story-media tone-lavender"><img loading="lazy" src="assets/booking.webp" alt="What does the ₹99 booking fee cover?"><span class="story-go"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></div><div class="story-pills"><span>MistriPro</span><span>Guide</span></div><h3>What does the ₹99 booking fee cover?</h3><p>A guide to the inspection fee, the on-site quote and the final payment.</p></a><a href="blog.html#job-brief" data-tag="Home projects" class="story-card" data-reveal><div class="story-media tone-lime"><img loading="lazy" src="assets/discover.webp" alt="A better way to describe a repair"><span class="story-go"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></div><div class="story-pills"><span>Home projects</span><span>Guide</span></div><h3>A better way to describe a repair</h3><p>Three details that help a tradesperson understand the job before they arrive.</p></a><a href="blog.html#crew" data-tag="Construction" class="story-card" data-reveal><div class="story-media tone-vermilion"><img loading="lazy" src="assets/radar.webp" alt="One worker or a whole crew?"><span class="story-go"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></span></div><div class="story-pills"><span>Construction</span><span>Guide</span></div><h3>One worker or a whole crew?</h3><p>How to plan the different skills and shifts a small building project needs.</p></a></div></div></section><div class="surface-soft"><article id="booking" class="story-article section"><div class="wrap split-grid align-start"><div class="fix"><div class="eyebrow">MistriPro / 01</div><h2>What does the ₹99 booking fee cover?</h2><p style="margin-block:14px 20px">A guide to the inspection fee, the on-site quote and the final payment.</p><a class="plain" href="#guides">↑ All guides <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div><h3 style="margin-top:24px">Start with the visit</h3><p style="margin-top:8px">Imagine you find a damp patch under the kitchen sink. You can describe the leak, but the plumber needs to see the fittings before pricing the repair. The ₹99 payment in MistriPro books that inspection. Labour and replacement parts are separate.</p><h3 style="margin-top:24px">Ask for a breakdown</h3><p style="margin-top:8px">Once the plumber arrives, confirm the visit with the arrival code. Ask what caused the leak, which parts need replacing and what the labour will cost. Agree on who buys the parts before work starts.</p><h3 style="margin-top:24px">Close the booking</h3><p style="margin-top:8px">If you decline the quote, use the on-site cancellation code. If you go ahead, check the repair, settle the agreed amount directly with the worker and share the completion code. You can then download the booking invoice.</p><div style="margin-top:28px"><a class="plain" href="#job-brief">Next guide <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></div></article><article id="job-brief" class="story-article section"><div class="wrap split-grid align-start"><div class="fix"><div class="eyebrow">Home projects / 02</div><h2>A better way to describe a repair</h2><p style="margin-block:14px 20px">Three details that help a tradesperson understand the job before they arrive.</p><a class="plain" href="#guides">↑ All guides <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div><h3 style="margin-top:24px">Describe what you see</h3><p style="margin-top:8px">“The paint is peeling below the bedroom window” tells a painter more than “paint problem”. Include when you first noticed it and whether it gets worse after rain. Leave the diagnosis to the person inspecting the wall.</p><h3 style="margin-top:24px">Show the scale</h3><p style="margin-top:8px">Take one wide photo of the wall and one close-up of the damaged area. Add rough measurements if you have them. Keep personal documents and people out of the frame.</p><h3 style="margin-top:24px">Mention access</h3><p style="margin-top:8px">A fourth-floor flat with no lift changes how materials get upstairs. Mention access restrictions, allowed work hours and whether furniture needs to be moved. Those details can change the quote.</p><div style="margin-top:28px"><a class="plain" href="#crew">Next guide <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></div></article><article id="crew" class="story-article section"><div class="wrap split-grid align-start"><div class="fix"><div class="eyebrow">Construction / 03</div><h2>One worker or a whole crew?</h2><p style="margin-block:14px 20px">How to plan the different skills and shifts a small building project needs.</p><a class="plain" href="#guides">↑ All guides <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div><div><h3 style="margin-top:24px">Break the project into tasks</h3><p style="margin-top:8px">For a courtyard wall, someone needs to move materials, lay bricks, finish the surface and paint it. Write each task separately before deciding how many people to call.</p><h3 style="margin-top:24px">Plan the sequence</h3><p style="margin-top:8px">Ask the lead mason which tasks can overlap and how long surfaces need to cure. A painter booked too early can lose a working day. Confirm when materials will arrive before fixing dates.</p><h3 style="margin-top:24px">Choose the booking</h3><p style="margin-top:8px">A single inspection makes sense when you still need a quote. If the scope is clear, MistriPro’s crew planner lets you select trades, headcounts and shifts. Confirm the work and rates with the crew before the first shift.</p><div style="margin-top:28px"><a class="plain" href="#booking">Next guide <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></div></article></div></main></div>
+
+  <div class="curtain-layers" aria-hidden="true"><div class="curtain-citron"></div><div class="curtain-vermilion"></div><div class="curtain-lavender"></div></div>
+
+  <footer class="mega-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-cta-head"><h2>Let’s build<br><em class="serif">what’s next.</em></h2><a class="btn btn-citron btn-magnetic" href="contact.html"><span class="btn-label"><span>Get in touch</span><span>Get in touch</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+        <form class="footer-newsletter" id="footerQuickForm"><small>Stay connected · MistriPro updates</small><div class="footer-input-row"><input name="email" type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Connect</button></div><p>Opens an email draft to <a href="mailto:hello@anekva.com">hello@anekva.com</a>. We respect your <a href="privacy.html">privacy policy</a>.</p></form>
+      </div>
+      <div class="footer-grid">
+        <div><small>Explore</small><a href="index.html">Home</a><a href="mistripro.html">Solutions</a><a href="about.html">About</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="contact.html">Contact us</a></div>
+        <div><small>Information</small><a href="terms.html">Terms & conditions</a><a href="privacy.html">Privacy policy</a><a href="copyright.html">Copyright & credits</a><a href="registration.html">Certificates & licences</a></div>
+        <div><small>MistriPro</small><a href="mistripro.html#tour">App Walkthrough</a><a href="mistripro.html#trades">26 Trade Directory</a><a href="mistripro.html#crew">Crew Planner</a><a href="mistripro.html#cost">₹99 Estimator</a></div>
+        <div><small>Enterprise</small><a href="mailto:hello@anekva.com">hello@anekva.com</a><a href="about.html#journey">Our timeline ↗</a><div class="footer-badge-udyam">UDYAM-RJ-23-0034341</div></div>
+      </div>
+      <div class="footer-word-wrap">
+        <div class="footer-legal-left"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><span>© 2026 Anekva · All rights reserved</span><a href="#top">Back to top ↑</a></div>
+        <div class="footer-mega-word" aria-hidden="true">ANEKVA<span>.</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="motion.js"></script>
+  <script defer src="site.js"></script>
+  
+  <script defer src="scene.js"></script>
+</body>
+</html>
