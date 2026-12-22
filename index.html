@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="base.css?v=360">
-  <link rel="stylesheet" href="studio.css?v=360">
+  <link rel="stylesheet" href="base.css?v=361">
+  <link rel="stylesheet" href="studio.css?v=361">
 </head>
 <body data-page="index" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -87,13 +87,14 @@
       <div class="hf-hud">
         <div class="hf-hud-left">
           <span data-hf-scene>01 / 06</span>
+          <span class="hf-scene-name" data-hf-name>The Entrance</span>
           <div class="hf-bar-track"><div class="hf-bar-fill"></div></div>
           <span data-hf-pct>000%</span>
         </div>
         <div class="hf-hud-right">
-          <button id="hfAudioBtn" class="hf-audio-btn" type="button" aria-pressed="false" aria-label="Toggle scroll audio"><i>♪</i><span>Sound Off</span></button>
+          <button id="hfAudioBtn" class="hf-audio-btn" type="button" aria-pressed="false" aria-label="Toggle scroll audio"><span class="hf-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="hf-audio-label">Sound Off</span></button>
           <div class="hf-dots" role="group" aria-label="Jump to film scene">
-            <button type="button" data-hf-jump="0" aria-pressed="true" aria-label="Scene 01">01</button><button type="button" data-hf-jump="1" aria-pressed="false" aria-label="Scene 02">02</button><button type="button" data-hf-jump="2" aria-pressed="false" aria-label="Scene 03">03</button><button type="button" data-hf-jump="3" aria-pressed="false" aria-label="Scene 04">04</button><button type="button" data-hf-jump="4" aria-pressed="false" aria-label="Scene 05">05</button><button type="button" data-hf-jump="5" aria-pressed="false" aria-label="Scene 06">06</button>
+            <button type="button" data-hf-jump="0" data-tip="Entrance" aria-pressed="true" aria-label="Scene 01: Entrance">01</button><button type="button" data-hf-jump="1" data-tip="Archway" aria-pressed="false" aria-label="Scene 02: Archway">02</button><button type="button" data-hf-jump="2" data-tip="People" aria-pressed="false" aria-label="Scene 03: People">03</button><button type="button" data-hf-jump="3" data-tip="Transform" aria-pressed="false" aria-label="Scene 04: Transform">04</button><button type="button" data-hf-jump="4" data-tip="Mistri Pro" aria-pressed="false" aria-label="Scene 05: Mistri Pro">05</button><button type="button" data-hf-jump="5" data-tip="Continue" aria-pressed="false" aria-label="Scene 06: Continue">06</button>
           </div>
         </div>
       </div>
@@ -200,9 +201,9 @@
     </div>
   </footer>
 
-  <script defer src="motion.js?v=360"></script>
-  <script defer src="site.js?v=360"></script>
-  <script defer src="story3d.js?v=360"></script>
-  <script defer src="scene.js?v=360"></script>
+  <script defer src="motion.js?v=361"></script>
+  <script defer src="site.js?v=361"></script>
+  <script defer src="story3d.js?v=361"></script>
+  <script defer src="scene.js?v=361"></script>
 </body>
 </html>

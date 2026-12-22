@@ -1081,6 +1081,74 @@ input, select, textarea { display: block; width: 100%; margin-top: 7px; padding:
   overflow: hidden;
   background: #0e0b0d;
 }
+/* Subtle 35mm cinema grain + seamless obsidian bottom handoff into #story3d */
+.hf-sticky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 84%, rgba(22, 7, 10, 0.85) 100%),
+    repeating-radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+}
+.hf-scene-name {
+  color: rgba(255, 255, 255, 0.56);
+  display: inline-block;
+}
+/* Animated 3-bar equalizer inside Sound pill */
+.hf-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.hf-eq i {
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  display: block;
+  transition: height 0.2s;
+}
+.hf-audio-btn.is-playing .hf-eq i:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite; }
+.hf-audio-btn.is-playing .hf-eq i:nth-child(2) { animation: eqBounce 0.42s ease-in-out 0.12s infinite; }
+.hf-audio-btn.is-playing .hf-eq i:nth-child(3) { animation: eqBounce 0.6s ease-in-out 0.2s infinite; }
+@keyframes eqBounce {
+  0%, 100% { height: 3px; }
+  50% { height: 11px; }
+}
+/* Hover tooltip on desktop chapter dots */
+.hf-dots button {
+  position: relative;
+}
+.hf-dots button::before {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 145%;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(14, 11, 13, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--citron);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.25s var(--ease-osmo);
+}
+.hf-dots button:hover::before {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 768px) {
+  .hf-scene-name { display: none; }
+}
 #heroFilmCanvas {
   position: absolute;
   inset: 0;
