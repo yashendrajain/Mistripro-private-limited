@@ -67,32 +67,6 @@ if (page === 'index') {
     all('[data-step]').forEach((el) => (el.onclick = () => turn(angle + Number(el.dataset.step) * 3)))
   }
 
-  // Interactive Mistri Pro Smartphone Showcase Switcher (real screenshots)
-  const screenMeta = {
-    discover: ['Choose the exact skill', 'Browse 26 trades or search with familiar Hinglish terms before requesting a visit.'],
-    radar: ['See who is online nearby', 'Switch between list and live neighbourhood radar views filtered by trade.'],
-    booking: ['Follow every booking step', 'Track active, completed and cancelled visits with arrival and completion codes.'],
-    academy: ['Built for working days', 'Workers manage alerts, earnings and short skill lessons inside the Academy.'],
-  }
-  const screenBtns = all('[data-screen-tab]')
-  const screenImg = $('#showcaseScreenImg')
-  const screenCap = $('#screenCaption')
-  if (screenBtns.length && screenImg && screenCap) {
-    screenBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.screenTab
-        screenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)))
-        screenImg.style.opacity = '0.35'
-        setTimeout(() => {
-          screenImg.src = `assets/${key}.webp`
-          screenImg.style.opacity = '1'
-        }, 120)
-        const [title, desc] = screenMeta[key] || screenMeta.discover
-        screenCap.innerHTML = `<strong>${title}</strong><span>${desc}</span>`
-      })
-    })
-  }
-
   // Interactive Customer ↔ Worker Operating Ledger
   const modeBtns = all('[data-ledger-mode]')
   const ledgerBody = $('#ledgerRows')
