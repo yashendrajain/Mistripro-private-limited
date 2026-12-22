@@ -4,35 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>About | Anekva</title>
-  <meta name="theme-color" content="#081325">
+  <meta name="theme-color" content="#1b0608">
   <meta property="og:type" content="website">
   <meta property="og:title" content="About | Anekva">
   <meta property="og:image" content="https://anekva.com/assets/town00.webp">
   <meta name="description" content="We build digital products around how people in India find local work, agree on a price and get a job done.">
   <link rel="icon" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="studio.css">
-  <link rel="stylesheet" href="atlas.css">
-  <link rel="stylesheet" href="sphere.css">
-  <link rel="stylesheet" href="cine.css">
 </head>
 <body data-page="about" id="top">
   <a class="skip" href="#main">Skip to content</a>
-
+  
   <header class="site-header">
     <div class="header-bar">
-      <a href="index.html" class="brand-pill" aria-label="Anekva home">
-        <img src="assets/mark.svg" alt="">anekva<span class="brand-tag">MistriPro</span>
-      </a>
+      <a href="index.html" class="brand-pill" aria-label="Anekva home"><img src="assets/mark.svg" alt="">anekva<span class="brand-tag">MistriPro</span></a>
       <div class="nav-capsule">
-        <nav class="pill-nav" aria-label="Primary">
-          <span class="nav-indicator" aria-hidden="true"></span>
-          <a href="index.html" >Home</a><a href="mistripro.html" >Solutions</a><a href="about.html" aria-current="page">About</a><a href="team.html" >Team</a><a href="blog.html" >Blog</a>
-        </nav>
-        <a class="btn nav-cta btn-magnetic" href="contact.html"><span class="btn-label"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-        <button id="menuToggle" class="menu-dots-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay" type="button">
-          <span class="dots-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </button>
+        <nav class="pill-nav" aria-label="Primary"><span class="nav-indicator" aria-hidden="true"></span><a href="index.html" >Home</a><a href="mistripro.html" >Solutions</a><a href="about.html" aria-current="page">About</a><a href="team.html" >Team</a><a href="blog.html" >Blog</a></nav>
+        <a class="btn nav-cta btn-magnetic" href="contact.html"><span class="btn-label"><span>Contact</span><span>Contact</span></span></a>
+        <button id="menuToggle" class="menu-dots-btn" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay" type="button"><span class="dots-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
         <div id="progress" aria-hidden="true"></div>
       </div>
     </div>
@@ -40,71 +33,38 @@
 
   <div id="navOverlay" class="nav-overlay" aria-hidden="true" hidden role="dialog" aria-modal="true" aria-label="Site navigation">
     <div class="overlay-underlay"></div>
-    <div class="overlay-panel" data-lenis-prevent>
-      <div class="overlay-top">
-        <a href="index.html" class="overlay-brand"><img src="assets/mark.svg" alt="">anekva</a>
-        <button id="menuClose" class="overlay-close" type="button">Close ✕</button>
-      </div>
+    <div class="overlay-panel">
+      <div class="overlay-top"><a href="index.html" class="overlay-brand"><img src="assets/mark.svg" alt="">anekva</a><button id="menuClose" class="overlay-close" type="button">Close ✕</button></div>
       <div class="overlay-body">
-        <div class="overlay-links"><div class="overlay-link-mask"><a class="overlay-link" href="index.html"  data-preview-img="assets/town00.webp" data-preview-title="Interactive Neighbourhood" data-preview-sub="Explore MistriPro & Anekva"><span><span class="ol-idx">01</span> &nbsp;Home</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="mistripro.html"  data-preview-img="assets/discover.webp" data-preview-title="MistriPro Platform" data-preview-sub="26 trades, crew planner & ₹99 visit"><span><span class="ol-idx">02</span> &nbsp;Solutions</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="about.html" aria-current="page" data-preview-img="assets/town39.webp" data-preview-title="Our Story & Timeline" data-preview-sub="Built in India · Nov–Dec 2026"><span><span class="ol-idx">03</span> &nbsp;About</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="team.html"  data-preview-img="assets/town15.webp" data-preview-title="Leadership & Principles" data-preview-sub="Jatin Jain & Vipin Jain"><span><span class="ol-idx">04</span> &nbsp;Team</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="blog.html"  data-preview-img="assets/town27.webp" data-preview-title="Field Notes" data-preview-sub="Practical guides for repairs & crews"><span><span class="ol-idx">05</span> &nbsp;Blog</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="contact.html"  data-preview-img="assets/town09.webp" data-preview-title="Start a Conversation" data-preview-sub="hello@anekva.com"><span><span class="ol-idx">06</span> &nbsp;Contact</span><span class="ol-arrow">↗</span></a></div></div>
-        <div class="overlay-preview">
-          <div class="overlay-preview-frame"><img id="overlayPreviewImg" src="assets/town39.webp" alt=""></div>
-          <div class="overlay-preview-caption">
-            <small id="overlayPreviewSub">Built in India · Nov–Dec 2026</small>
-            <strong id="overlayPreviewTitle">Our Story & Timeline</strong>
-          </div>
-        </div>
+        <div class="overlay-links"><div class="overlay-link-mask"><a class="overlay-link" href="index.html"  data-preview-img="assets/town00.webp" data-preview-title="Interactive 3D Story" data-preview-sub="Monument Hero · Monet 3D · MistriPro"><span><span class="ol-idx">01</span> &nbsp;Home</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="mistripro.html"  data-preview-img="assets/discover.webp" data-preview-title="MistriPro Platform" data-preview-sub="26 trades, crew planner & ₹99 visit"><span><span class="ol-idx">02</span> &nbsp;Solutions</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="about.html" aria-current="page" data-preview-img="assets/town39.webp" data-preview-title="Our Story & Timeline" data-preview-sub="Built in India · Nov–Dec 2026"><span><span class="ol-idx">03</span> &nbsp;About</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="team.html"  data-preview-img="assets/town15.webp" data-preview-title="Leadership & Principles" data-preview-sub="Jatin Jain & Vipin Jain"><span><span class="ol-idx">04</span> &nbsp;Team</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="blog.html"  data-preview-img="assets/town27.webp" data-preview-title="Field Notes" data-preview-sub="Practical guides for repairs & crews"><span><span class="ol-idx">05</span> &nbsp;Blog</span><span class="ol-arrow">↗</span></a></div><div class="overlay-link-mask"><a class="overlay-link" href="contact.html"  data-preview-img="assets/town09.webp" data-preview-title="Start a Conversation" data-preview-sub="hello@anekva.com"><span><span class="ol-idx">06</span> &nbsp;Contact</span><span class="ol-arrow">↗</span></a></div></div>
+        <div class="overlay-preview"><div class="overlay-preview-frame"><img id="overlayPreviewImg" src="assets/town39.webp" alt=""></div><div class="overlay-preview-caption"><small id="overlayPreviewSub">Built in India · Nov–Dec 2026</small><strong id="overlayPreviewTitle">Our Story & Timeline</strong></div></div>
       </div>
       <div class="overlay-bottom">
         <div class="overlay-meta-item"><small>Direct Contact</small><a href="mailto:hello@anekva.com">hello@anekva.com</a></div>
-        <div class="overlay-meta-item"><small>Records &amp; Policies</small><a href="registration.html">Udyam</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
-        <div class="overlay-meta-item"><small>Location · Live Time</small><span data-ist-clock class="mono">INDIA · IST</span></div>
+        <div class="overlay-meta-item"><small>Records</small><a href="registration.html">Udyam</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+        <div class="overlay-meta-item"><small>India · Live Time</small><span data-ist-clock class="mono">INDIA · IST</span></div>
       </div>
     </div>
   </div>
 
-  <div class="page-shell">
-    <main id="main"><section class="inner-hero"><div class="wrap inner-hero-grid"><div><div class="eyebrow">About Anekva</div><h1><span class="hero-line"><span>The work next <em class="serif">door.</em></span></span></h1><p class="hero-fade">We build digital products around how people in India find local work, agree on a price and get a job done.</p><div class="hero-fade"><a class="btn btn-magnetic" href="#journey"><span class="btn-label"><span>Our timeline</span><span aria-hidden="true">Our timeline</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div><div class="sculpt hero-fade" aria-hidden="true" data-kind="about"><div class="fallback"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/></svg></div></div></div></section>
-<section class="section"><div class="wrap split-grid"><div><div class="eyebrow ">Our starting point</div><h2>Two streets <em class="serif">apart.</em></h2><p style="margin-top:16px">A tap is leaking in one house. A plumber nearby has an open afternoon. Without a shared contact, the two might never meet.</p><p style="margin-top:14px">Jatin Jain and Vipin Jain started Anekva to make that introduction easier. MistriPro gives the customer a way to ask for help and the worker a choice about taking the job.</p></div><div class="map-art" data-reveal><img loading="lazy" src="assets/town03.webp" alt="A miniature street with shops and homes"><img src="assets/pin.svg" alt=""></div></div></section><section id="journey" class="section surface-soft section-border"><div class="wrap split-grid align-start"><div class="fix"><div class="eyebrow ">The Anekva timeline</div><h2>How we got<br><em class="serif">started.</em></h2><p style="margin-top:16px">Our starting point was a question. If the person who can do the job lives two streets away, why is finding them so hard?</p><div class="timeline-mini"><img loading="lazy" src="assets/town39.webp" alt="Neighbourhood seen from the other side" data-parallax="18"></div></div><div class="events"><article data-reveal><small>November 2026</small><h3>A local problem</h3><p>Work on MistriPro began in November. The first idea was simple: let someone describe a task, choose a trade and see who works nearby.</p></article><article data-reveal><small>Mid-November 2026</small><h3>From an idea to a screen</h3><p>Early designs explored the MistriPro identity and the first thing a customer would see. A trade picker made it possible to start without knowing a worker’s name.</p></article><article data-reveal><small>19 November 2026</small><h3>Both sides of a job</h3><p>By mid-November, the app had a customer view for finding a mason and following a visit. Workers had a separate view for alerts, jobs and training.</p></article><article data-reveal><small>1 December 2026</small><h3>Enterprise registration</h3><p>MISTRIPRO took its first formal step as an enterprise. The product was already taking shape, with separate experiences for customers and workers.</p></article><article data-reveal><small>December 2026</small><h3>Documenting the booking</h3><p>We documented the path from the inspection fee to the final invoice, including what happens if a customer declines the quote.</p></article><article data-reveal><small>18 December 2026</small><h3>Udyam registration</h3><p>MISTRIPRO was recorded as a micro enterprise in services under the Ministry of MSME’s Udyam registration system.</p></article><a class="plain" href="registration.html">View registration details <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section>
-<section class="section dark-band"><div class="wrap split-grid"><div><div class="eyebrow ">Language & access</div><h2>Mistri. Mason.<br><em class="serif">राज मिस्त्री.</em></h2><p style="margin-top:16px">People use different words for the same skill. MistriPro supports English, Hindi, Gujarati and Marathi, along with familiar Hinglish search terms.</p><a class="btn btn-light btn-magnetic" href="mistripro.html"><span class="btn-label"><span>See our product</span><span aria-hidden="true">See our product</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div><div class="lang-card" data-reveal><div class="lang-pills"><button data-lang="en" aria-pressed="true">English</button><button data-lang="hi" aria-pressed="false">हिन्दी</button><button data-lang="gu" aria-pressed="false">ગુજરાતી</button><button data-lang="mr" aria-pressed="false">मराठी</button></div><div id="langPreview" class="lang-output">“Find a trusted mason nearby.”<small>English · Default interface &amp; Hinglish search</small></div></div></div></section><section class="section" id="founders"><div class="wrap"><div class="section-head"><div><div class="eyebrow ">Leadership</div><h2>Meet the <em class="serif">co-founders.</em></h2></div><p>Focused on practical digital tools that respect local trades and make hiring transparent.</p></div><div class="founders"><article class="founder-card " data-reveal><div class="founder-visual"><div class="founder-monogram">JJ</div><img loading="lazy" src="assets/town32.webp" alt="" data-parallax="16"></div><div class="founder-info"><div><h3>Jatin Jain</h3><small>Co-founder · Anekva</small></div><a href="contact.html?to=Jatin" aria-label="Contact Jatin Jain" class="circle-icon-btn icon-btn-magnetic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a></div></article><article class="founder-card is-second" data-reveal><div class="founder-visual"><div class="founder-monogram">VJ</div><img loading="lazy" src="assets/town15.webp" alt="" data-parallax="-16"></div><div class="founder-info"><div><h3>Vipin Jain</h3><small>Co-founder · Anekva</small></div><a href="contact.html?to=Vipin" aria-label="Contact Vipin Jain" class="circle-icon-btn icon-btn-magnetic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a></div></article></div></div></section></main>
-  </div>
+  <div class="page-shell"><main id="main"><section class="inner-hero"><div class="wrap inner-hero-grid"><div><div class="eyebrow">About Anekva</div><h1><span class="hero-line"><span>The work next <em class="serif">door.</em></span></span></h1><p class="hero-fade">We build digital products around how people in India find local work, agree on a price and get a job done.</p><div class="hero-fade"><a class="btn btn-citron btn-magnetic" href="#journey"><span class="btn-label"><span>Our timeline</span><span>Our timeline</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div></div><div class="sculpt hero-fade" aria-hidden="true" data-kind="about"><div class="fallback"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/></svg></div></div></div></section><section class="section"><div class="wrap split-grid"><div><div class="eyebrow ">Our starting point</div><h2>Two streets <em class="serif">apart.</em></h2><p style="margin-top:16px">A tap is leaking in one house. A plumber nearby has an open afternoon. Without a shared contact, the two might never meet.</p><p style="margin-top:14px">Jatin Jain and Vipin Jain started Anekva to make that introduction easier. MistriPro gives the customer a way to ask for help and the worker a choice about taking the job.</p></div><div class="map-art" data-reveal><img loading="lazy" src="assets/town03.webp" alt="A miniature street with shops and homes"><img src="assets/pin.svg" alt=""></div></div></section><section id="journey" class="section surface-soft section-border"><div class="wrap split-grid align-start"><div class="fix"><div class="eyebrow ">The Anekva timeline</div><h2>How we got<br><em class="serif">started.</em></h2><p style="margin-top:16px">Our starting point was a question. If the person who can do the job lives two streets away, why is finding them so hard?</p><div class="timeline-mini"><img loading="lazy" src="assets/town39.webp" alt="Neighbourhood seen from the other side"></div></div><div class="events"><article data-reveal><small>November 2026</small><h3>A local problem</h3><p>Work on MistriPro began in November. The first idea was simple: let someone describe a task, choose a trade and see who works nearby.</p></article><article data-reveal><small>Mid-November 2026</small><h3>From an idea to a screen</h3><p>Early designs explored the MistriPro identity and the first thing a customer would see. A trade picker made it possible to start without knowing a worker’s name.</p></article><article data-reveal><small>19 November 2026</small><h3>Both sides of a job</h3><p>By mid-November, the app had a customer view for finding a mason and following a visit. Workers had a separate view for alerts, jobs and training.</p></article><article data-reveal><small>1 December 2026</small><h3>Enterprise registration</h3><p>MISTRIPRO took its first formal step as an enterprise. The product was already taking shape, with separate experiences for customers and workers.</p></article><article data-reveal><small>December 2026</small><h3>Documenting the booking</h3><p>We documented the path from the inspection fee to the final invoice, including what happens if a customer declines the quote.</p></article><article data-reveal><small>18 December 2026</small><h3>Udyam registration</h3><p>MISTRIPRO was recorded as a micro enterprise in services under the Ministry of MSME’s Udyam registration system.</p></article><a class="plain" href="registration.html">View registration details <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div></section><section class="section dark-band"><div class="wrap split-grid"><div><div class="eyebrow ">Language & access</div><h2>Mistri. Mason.<br><em class="serif">राज मिस्त्री.</em></h2><p style="margin-top:16px">People use different words for the same skill. MistriPro supports English, Hindi, Gujarati and Marathi, along with familiar Hinglish search terms.</p><a class="btn btn-citron btn-magnetic" href="mistripro.html"><span class="btn-label"><span>See our product</span><span>See our product</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div><div class="lang-card" data-reveal><div class="lang-pills"><button data-lang="en" aria-pressed="true">English</button><button data-lang="hi" aria-pressed="false">हिन्दी</button><button data-lang="gu" aria-pressed="false">ગુજરાતી</button><button data-lang="mr" aria-pressed="false">मराठी</button></div><div id="langPreview" class="lang-output">“Find a trusted mason nearby.”<small>English · Default interface &amp; Hinglish search</small></div></div></div></section><section class="section" id="founders"><div class="wrap"><div class="section-head"><div><div class="eyebrow ">Leadership</div><h2>Meet the <em class="serif">co-founders.</em></h2></div><p>Focused on practical digital tools that respect local trades and make hiring transparent.</p></div><div class="founders"><article class="founder-card " data-reveal><div class="founder-visual"><div class="founder-monogram">JJ</div><img loading="lazy" src="assets/town32.webp" alt=""></div><div class="founder-info"><div><h3>Jatin Jain</h3><small>Co-founder · Anekva</small></div><a href="contact.html?to=Jatin" aria-label="Contact Jatin Jain" class="circle-icon-btn icon-btn-magnetic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a></div></article><article class="founder-card is-second" data-reveal><div class="founder-visual"><div class="founder-monogram">VJ</div><img loading="lazy" src="assets/town15.webp" alt=""></div><div class="founder-info"><div><h3>Vipin Jain</h3><small>Co-founder · Anekva</small></div><a href="contact.html?to=Vipin" aria-label="Contact Vipin Jain" class="circle-icon-btn icon-btn-magnetic"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8L22 6"/></svg></a></div></article></div></div></section></main></div>
 
-  <div class="curtain-layers" aria-hidden="true">
-    <div class="curtain-coral"></div>
-    <div class="curtain-lavender"></div>
-  </div>
+  <div class="curtain-layers" aria-hidden="true"><div class="curtain-citron"></div><div class="curtain-vermilion"></div><div class="curtain-lavender"></div></div>
 
   <footer class="mega-footer">
     <div class="wrap">
       <div class="footer-top">
-        <div class="footer-cta-head">
-          <h2>Let’s build<br><em class="serif">what’s next.</em></h2>
-          <a class="btn btn-light btn-magnetic" href="contact.html"><span class="btn-label"><span>Get in touch</span><span aria-hidden="true">Get in touch</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-        </div>
-        <form class="footer-newsletter" id="footerQuickForm">
-          <small>Stay connected · MistriPro updates</small>
-          <div class="footer-input-row">
-            <input name="email" type="email" required placeholder="Your email address" aria-label="Email address">
-            <button type="submit">Connect</button>
-          </div>
-          <p>Opens an email draft to <a href="mailto:hello@anekva.com">hello@anekva.com</a>. Read our <a href="privacy.html">privacy policy</a>.</p>
-        </form>
+        <div class="footer-cta-head"><h2>Let’s build<br><em class="serif">what’s next.</em></h2><a class="btn btn-citron btn-magnetic" href="contact.html"><span class="btn-label"><span>Get in touch</span><span>Get in touch</span></span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a></div>
+        <form class="footer-newsletter" id="footerQuickForm"><small>Stay connected · MistriPro updates</small><div class="footer-input-row"><input name="email" type="email" required placeholder="Your email address" aria-label="Email address"><button type="submit">Connect</button></div><p>Opens an email draft to <a href="mailto:hello@anekva.com">hello@anekva.com</a>. We respect your <a href="privacy.html">privacy policy</a>.</p></form>
       </div>
-
       <div class="footer-grid">
         <div><small>Explore</small><a href="index.html">Home</a><a href="mistripro.html">Solutions</a><a href="about.html">About</a><a href="team.html">Team</a><a href="blog.html">Blog</a><a href="contact.html">Contact us</a></div>
         <div><small>Information</small><a href="terms.html">Terms & conditions</a><a href="privacy.html">Privacy policy</a><a href="copyright.html">Copyright & credits</a><a href="registration.html">Certificates & licences</a></div>
         <div><small>MistriPro</small><a href="mistripro.html#tour">App Walkthrough</a><a href="mistripro.html#trades">26 Trade Directory</a><a href="mistripro.html#crew">Crew Planner</a><a href="mistripro.html#cost">₹99 Estimator</a></div>
-        <div><small>Enterprise</small><a href="mailto:hello@anekva.com">hello@anekva.com</a><a href="about.html#journey">Our timeline ↗</a><div class="footer-badge-udyam">MISTRIPRO · UDYAM-RJ-23-0034341</div></div>
+        <div><small>Enterprise</small><a href="mailto:hello@anekva.com">hello@anekva.com</a><a href="about.html#journey">Our timeline ↗</a><div class="footer-badge-udyam">UDYAM-RJ-23-0034341</div></div>
       </div>
-
       <div class="footer-word-wrap">
-        <div class="footer-legal-left">
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="terms.html">Terms &amp; Conditions</a>
-          <span>© 2026 Anekva · All rights reserved</span>
-          <a href="#top">Back to top ↑</a>
-        </div>
+        <div class="footer-legal-left"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><span>© 2026 Anekva · All rights reserved</span><a href="#top">Back to top ↑</a></div>
         <div class="footer-mega-word" aria-hidden="true">ANEKVA<span>.</span></div>
       </div>
     </div>
@@ -112,8 +72,7 @@
 
   <script defer src="motion.js"></script>
   <script defer src="site.js"></script>
+  
   <script defer src="scene.js"></script>
-  <script defer src="sphere.js"></script>
-  <script defer src="cine.js"></script>
 </body>
 </html>
