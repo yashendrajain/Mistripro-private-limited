@@ -139,6 +139,12 @@ em.serif{font-size:1em}
  #film .opening{bottom:6%}
  #film .opening h1{font-size:11vh}
 }
+.film-stage{height:100vh;height:100svh}.motes[hidden]{display:none}.projected canvas{will-change:transform}
+#film .courtyard-photo,#film .doorway,#film .doorway img{position:absolute;inset:0;width:100%;height:100%;object-position:center;object-fit:cover;pointer-events:none;transform-origin:center;will-change:transform,opacity}
+#film .doorway,#film .courtyard-photo{opacity:0;overflow:hidden}
+#film .doorway{background:#180e08}
+#film.running{height:555svh}
+@media(max-width:760px){#film.running{height:465svh}}
 /* Mobile & scroll polish: header scrim, anchor clearance, fast card visibility */
 header.site-header.is-scrolled::before{
  content:'';position:fixed;top:0;left:0;right:0;height:86px;z-index:-1;pointer-events:none;

@@ -19,10 +19,6 @@ for(const name of pages){
 }
 for(let i=0;i<48;i++)assert.ok(fs.existsSync('assets/town'+String(i).padStart(2,'0')+'.webp'))
 console.log('Checked',pages.length,'pages,',count,'local references and 48 model frames.')
-for (const name of ['wide','small']) {
-  for (let i=0;i<252;i++) {
-    const frame='assets/film/'+name+'/'+String(i).padStart(3,'0')+'.webp'
-    assert.ok(fs.statSync(frame).size>0,frame)
-  }
-}
-console.log('Verified both 252-frame WebP sequences.')
+for(const name of ['arch','courtyard','room'])assert.ok(fs.statSync('assets/film/'+name+'.webp').size>0)
+assert.equal(fs.readdirSync('assets/film').length,3)
+assert.ok(!/<(video|canvas)\b/.test(fs.readFileSync('source/film.html','utf8')))

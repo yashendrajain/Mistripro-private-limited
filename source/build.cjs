@@ -290,7 +290,7 @@ for (const [page, body] of Object.entries(pages)) {
   <meta name="theme-color" content="#140f0a">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${names[page]} | Anekva">
-  <meta property="og:image" content="https://anekva.com/assets/film/home.webp">
+  <meta property="og:image" content="https://anekva.com/assets/film/room.webp">
   <meta name="description" content="${desc}">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">

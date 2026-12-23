@@ -29,7 +29,9 @@
   const stage = film.querySelector('.film-stage')
   const hall = stage.querySelector('.hall')
   const screen = stage.querySelector('.canvas-frame')
-  const canvas = stage.querySelector('canvas')
+  const courtyard=stage.querySelector('.courtyard-photo')
+  const doorway=stage.querySelector('.doorway')
+  const room=doorway.querySelector('img')
   const motes = stage.querySelector('.motes')
   const plates = stage.querySelector('.plates')
   const next=stage.querySelector('.step')
@@ -52,11 +54,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()})
   if (!motion || quiet.matches) return
   const {ScrollTrigger,lenis,gsap} = motion
-  const ctx=canvas.getContext('2d')
-  if(!ctx)return
-  // Keep the bitmap at display resolution during the dive. Only the opening
-  // aperture is cropped, so the gallery never needs a multi-screen canvas.
-  stage.insertBefore(screen,motes)
+  stage.insertBefore(screen,courtyard)
   screen.classList.add('projected')
   for(let i=0;i<55;i++){
     const dust=document.createElement('i')
@@ -68,7 +66,7 @@
   enterButton.type='button'
   enterButton.className='frame-enter'
   enterButton.innerHTML='<span>Enter</span>'
-  enterButton.setAttribute('aria-label','Enter the framed film')
+  enterButton.setAttribute('aria-label','Enter the photograph')
   enterButton.onclick=()=>jump(1)
   enterButton.onpointermove=e=>{
     enterButton.style.setProperty('--px',e.offsetX+'px')
@@ -111,88 +109,67 @@
     gsap.from([hall,screen],{opacity:0,duration:.85,ease:'power2.out'})
     gsap.from('.opening h1,.invitation,.step',{y:26,opacity:0,stagger:.13,duration:1,ease:'power3.out',clearProps:'transform,opacity'})
   }
-  const small = innerWidth <= 760 || navigator.connection?.saveData
-  const variant = small ? 'small' : 'wide'
-  const limit = small ? 15 : 22
-  const last = 251
-  const cache = new Map(), pending = new Set(), failed = new Set()
-  let target = 0, direction = 1, drawn = -1, raf = 0, paused = false
-  const clamp = n => Math.min(1,Math.max(0,n))
-  const smooth = x => x*x*(3-2*x)
-  function schedule(){
-    if (!paused && !raf) raf = requestAnimationFrame(paint)
+  const clamp=n=>Math.min(1,Math.max(0,n))
+  const smooth=x=>x*x*(3-2*x)
+  const range=(p,start,end)=>smooth(clamp((p-start)/(end-start)))
+  let goal=0, previous=0, raf=0, paused=false
+  function seek(self){
+    goal=self.progress
+    if(!raf&&!paused)raf=requestAnimationFrame(tick)
   }
-  function priority(i){
-    const delta = (i-target)*direction
-    return delta>=0 ? delta : -delta<=4 ? -delta+.5 : limit-delta
+  function tick(now){
+    const dt=previous?Math.min(34,now-previous):16
+    previous=now
+    const delta=goal-progress
+    update(Math.abs(delta)<.00004?goal:progress+delta*(1-Math.exp(-dt/85)))
+    raf=progress===goal?0:requestAnimationFrame(tick)
+    if(!raf)previous=0
   }
-  function load(i){
-    pending.add(i)
-    const img = new Image()
-    img.decoding = 'async'
-    img.src = 'assets/film/'+variant+'/'+String(i).padStart(3,'0')+'.webp'
-    img.decode().then(()=>{
-      if (paused) return
-      cache.set(i,img)
-      if(cache.size > limit){
-        const far = [...cache.keys()].sort((a,b)=>priority(b)-priority(a))[0]
-        cache.delete(far)
-      }
-    }).catch(()=>failed.add(i)).finally(()=>{ pending.delete(i); schedule() })
-  }
-  function paint(){
-    raf = 0
-    // Always prioritise the requested frame, even after a large scroll jump.
-    const queue = [target]
-    for (let n=1;n<limit-4;n++){
-      queue.push(target+direction*n)
-      if(n<=4) queue.push(target-direction*n)
-    }
-    for(const i of queue){
-      if(pending.size >= 4) break
-      if(i>=0 && i<=last && !cache.has(i) && !pending.has(i) && !failed.has(i)) load(i)
-    }
-    let best = drawn
-    for(const i of cache.keys()) if(best<0 || Math.abs(i-target)<Math.abs(best-target)) best=i
-    if(best<0 || best===drawn) return
-    const image = cache.get(best)
-    const w=canvas.width,h=canvas.height
-    ctx.drawImage(image,0,0,w,h)
-    drawn=best
-    canvas.dataset.frame=best
+  function photos(p){
+    const arrival=range(p,.19,.32)
+    const approach=range(p,.32,.79)
+    const threshold=range(p,.60,.81)
+    const settle=range(p,.72,1)
+    // The second photograph's black door jambs are at x=.37 and .63.
+    // Expand the view through them while the exterior moves past the viewer.
+    const aspect=width/height
+    const coverX=Math.max(1,16/9/aspect), coverY=Math.max(1,aspect*9/16)
+    const zoom=1+.12*arrival+.72*approach
+    const x=clamp(.13*coverX*zoom)*2
+    const y=clamp(.20*coverY*zoom)*2
+    const sx=Math.min(1,x)+(1-Math.min(1,x))*threshold
+    const sy=Math.min(1,y)+(1-Math.min(1,y))*threshold
+    const offset=height*.037*coverY*zoom*(1-threshold)
+    const inside=1+.04*threshold+.05*settle
+    screen.style.opacity=1-range(p,.31,.32)
+    courtyard.style.opacity=arrival
+    courtyard.style.transform='scale('+zoom+')'
+    doorway.style.opacity=range(p,.56,.66)
+    doorway.style.transform='translate3d(0,'+offset+'px,0) scale('+sx+','+sy+')'
+    room.style.transform='scale('+inside/sx+','+inside/sy+')'
   }
   function resize(){
-    measure();camera(progress)
-    canvas.width=small?864:1600
-    canvas.height=small?486:900
-    drawn=-1
-    schedule()
+    measure();camera(progress);photos(progress)
   }
+  if(matchMedia('(pointer:coarse)').matches)ScrollTrigger.config({ignoreMobileResize:true})
   const copies=[...film.querySelectorAll('.film-copy')]
-  const stops=[0,.38,.60,.94]
-  const windows=[[0,.119],[.27,.48],[.50,.68],[.845,1]]
+  const stops=[0,.42,.95]
+  const windows=[[0,.119],[.32,.56],[.815,1]]
   let chapter=-1
   function update(p){
     enterButton.hidden=p>.02
+    motes.hidden=p>=.235
+    if(progress<.235||p<.235)camera(p)
+    photos(p)
     progress=p
-    camera(p)
-    const frame=Math.round(last*clamp((p-.16)/.59))
-    if(target!==frame){
-      direction=Math.sign(frame-target)
-      target=frame
-      schedule()
-    }
-    const reveal=smooth(clamp((p-.65)/.17))
-    stage.style.setProperty('--cut',100*(1-reveal)+'%')
-    stage.style.setProperty('--glow',Math.sin(Math.PI*reveal))
     stage.style.setProperty('--progress',p)
-    const scene=p<.20?0:p<.49?1:p<.76?2:3
+    const scene=p<.26?0:p<.68?1:2
     plates.hidden=p<.125
     if(chapter!==scene){
       chapter=scene
       Array.from(plates.children).forEach((b,i)=>b.setAttribute("aria-current",String(i===chapter)))
-      next.setAttribute('aria-label',['Scroll to step inside','The trades','Finished home','Explore the app'][chapter])
-      next.querySelector('span').textContent=['Scroll to step inside','The trades','Finished home','Explore the app'][chapter]
+      next.setAttribute('aria-label',['Scroll to step inside','Living room','Explore the app'][chapter])
+      next.querySelector('span').textContent=['Scroll to step inside','Living room','Explore the app'][chapter]
     }
     replay.hidden=p<.84
     next.hidden=!replay.hidden
@@ -200,7 +177,7 @@
     copies.forEach((el,i)=>{
       const [start,end]=windows[i]
       const enter=i===0?1:smooth(clamp((p-start)/.05))
-      const exit=i===3?0:smooth(clamp((p-end+.055)/.055))
+      const exit=i===2?0:smooth(clamp((p-end+.055)/.055))
       const alpha=enter*(1-exit)
       shade=Math.max(shade,alpha)
       el.hidden=alpha<=0
@@ -212,31 +189,33 @@
   }
   film.classList.add('running')
   const observer=new ResizeObserver(resize)
-  observer.observe(canvas)
+  observer.observe(stage)
   const trigger=ScrollTrigger.create({
     trigger:film,start:'top top',end:()=>'+='+(film.offsetHeight-stage.offsetHeight),
-    onUpdate:self=>update(self.progress),onRefresh:self=>update(self.progress)
+    onUpdate:seek,onRefresh:seek
   })
   function jump(i){
-    const y=i===4 ? preview.getBoundingClientRect().top+scrollY : film.getBoundingClientRect().top+scrollY+(film.offsetHeight-stage.offsetHeight)*stops[i]
-    if(lenis) lenis.scrollTo(y,{duration:i===0?1.85:1.3})
+    const y=i===3 ? preview.getBoundingClientRect().top+scrollY : film.getBoundingClientRect().top+scrollY+(film.offsetHeight-stage.offsetHeight)*stops[i]
+    if(lenis) lenis.scrollTo(y,{duration:i===0?2.2:1.65})
     else scrollTo({top:y,behavior:'smooth'})
   }
   Array.from(plates.children).forEach((b,i)=>b.onclick=()=>jump(i))
   replay.onclick=()=>jump(0)
   next.onclick=()=>jump(chapter+1)
-  update(trigger.progress)
+  goal=trigger.progress
+  measure()
+  update(goal)
   resize()
   ScrollTrigger.refresh()
   window.addEventListener('pagehide',e=>{
     paused=true
     cancelAnimationFrame(raf)
     raf=0
-    cache.clear()
+
     observer.disconnect()
     if(!e.persisted) trigger.kill()
   })
   window.addEventListener('pageshow',e=>{
-    if(e.persisted){ paused=false;observer.observe(canvas);trigger.refresh();resize() }
+    if(e.persisted){ paused=false;observer.observe(stage);trigger.refresh();resize() }
   })
 })()

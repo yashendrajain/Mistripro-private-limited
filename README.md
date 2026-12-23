@@ -21,11 +21,4 @@ Bundled libraries include Three.js, Lenis and Smooothy (see corresponding licenc
 
 The static site is ready to serve. Use python3 -m http.server 8177 --bind 127.0.0.1 in the website directory for a local preview.
 Edit source/film.html for the hero and app tour markup, film.css for layout and film.js for frame loading and timing.
-The first 252 frames from the 24 fps source drive the approach. At 65–82% scroll a wipe reveals assets/film/home.webp. The original clip subsequently moves back, so the website ends with the completed house still.
-The two WebP directories contain 1600 and 864 pixel wide variants. The 4K MP4 is an independent master and is unnecessary for deployment. Keep the whole assets folder with the site.
-
-## V4 gallery
-
-The framed entrance uses an original gallery illustration with the architectural film projected inside the gilded opening. The gallery and film share their optical centre through the zoom. The next section keeps the live Three.js neighbourhood. Audio comes from the supplied movie and only starts when requested. Reduced motion skips the dive and keeps the app tour accessible.
-
-Edit exhibition.css for the gallery, typography and site-wide colour treatment. Keep font.css with OFL.txt. A design dependency is recorded in skills-lock.json and is unnecessary to serve the site.
+The gallery uses three still photographs. Scroll controls zoom and opacity. The central doorway expands to reveal the finished interior. Optional audio starts on request.
