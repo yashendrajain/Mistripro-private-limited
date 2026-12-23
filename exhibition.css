@@ -155,3 +155,13 @@ section[id],article[id],footer.mega-footer{scroll-margin-top:92px}
  .brand-pill,.nav-capsule{background:#16120ef2}
  #founders .founder-card{opacity:1!important;transform:none!important}
 }
+/* Eliminate mobile scroll jitter: GPU layers, stable svh, no heavy blend/filter repaints on touch */
+.hall,.canvas-frame,.courtyard-photo,.doorway,.doorway img{
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);
+}
+@media(pointer:coarse),(max-width:960px){
+ .canvas-frame picture,.canvas-frame canvas{filter:none}
+ .motes{display:none!important}
+ #film .film-stage{height:100svh;overflow:clip;overscroll-behavior-y:none;contain:layout paint style}
+ #film .courtyard-photo,#film .doorway,#film .doorway img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+}

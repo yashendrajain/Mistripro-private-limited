@@ -54,13 +54,19 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()})
   if (!motion || quiet.matches) return
   const {ScrollTrigger,lenis,gsap} = motion
+  const isTouch = matchMedia('(pointer: coarse)').matches
+  if (isTouch) ScrollTrigger.config({ ignoreMobileResize: true })
   stage.insertBefore(screen,courtyard)
   screen.classList.add('projected')
-  for(let i=0;i<55;i++){
-    const dust=document.createElement('i')
-    const r=1+Math.random()*1.8
-    dust.style.cssText='width:'+r+'px;height:'+r+'px;left:'+Math.random()*100+'%;top:'+Math.random()*115+'%;animation-delay:-'+Math.random()*15+'s;animation-duration:'+(6+Math.random()*10)+'s'
-    motes.append(dust)
+  if (!isTouch) {
+    for(let i=0;i<55;i++){
+      const dust=document.createElement('i')
+      const r=1+Math.random()*1.8
+      dust.style.cssText='width:'+r+'px;height:'+r+'px;left:'+Math.random()*100+'%;top:'+Math.random()*115+'%;animation-delay:-'+Math.random()*15+'s;animation-duration:'+(6+Math.random()*10)+'s'
+      motes.append(dust)
+    }
+  } else {
+    motes.hidden = true
   }
   const enterButton=document.createElement('button')
   enterButton.type='button'
@@ -73,17 +79,23 @@
     enterButton.style.setProperty('--py',e.offsetY+'px')
   }
   stage.insertBefore(enterButton,plates)
-  let width,height,openingWidth,openingHeight,centerY,progress=0
-  function measure(){
-    width=stage.clientWidth
-    height=stage.clientHeight
+  let width,height,openingWidth,openingHeight,centerY,progress=0,lastMeasuredW=0,travel=1
+  function measure(force=false){
+    const w=stage.clientWidth
+    const h=stage.clientHeight
+    // On mobile, ignore URL-bar height-only resizes so the frame never jumps mid-scroll.
+    if(!force && isTouch && lastMeasuredW===w && height) return
+    lastMeasuredW=w
+    width=w
+    height=h
+    travel=Math.max(1,film.offsetHeight-h)
     openingWidth=hall.offsetWidth*.3662
     openingHeight=hall.offsetHeight*.3648
     centerY=hall.offsetTop
     Object.assign(enterButton.style,{left:'50%',top:centerY+'px',width:openingWidth+'px',height:openingHeight+'px'})
   }
   function camera(p){
-    if(!width) measure()
+    if(!width) measure(true)
     const dive=smooth(clamp(p/.235))
     const scaleEnd=Math.max(width/openingWidth,height/openingHeight)*1.015
     const scale=Math.pow(scaleEnd,dive)
@@ -92,18 +104,21 @@
     const sx=Math.min(width,w),sy=Math.min(height,h)
     const x=(width-sx)/2
     const top=(height-sy)/2+y
-    // The wall and the image share the same optical centre until the
-    // frame leaves the screen. Crop the film progressively on phones.
-    hall.style.transform='translate(-50%,-42.8%) translateY('+(y+height/2-centerY)+'px) scale('+scale+')'
-    hall.style.visibility=dive===1?'hidden':'visible'
-    screen.style.transform='translate3d('+x+'px,'+top+'px,0) scale('+sx/width+','+sy/height+')'
+    const hallY=(y+height/2-centerY).toFixed(2)
+    const tx=x.toFixed(2), ty=top.toFixed(2)
+    // GPU-composited translate3d keeps both wall and projected frame locked with zero jitter.
+    hall.style.transform='translate3d(-50%,-42.8%,0) translate3d(0,'+hallY+'px,0) scale('+scale.toFixed(4)+')'
+    hall.style.visibility=dive>=.999?'hidden':'visible'
+    screen.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+(sx/width).toFixed(5)+','+(sy/height).toFixed(5)+')'
     const ratio=16/9
     const cropX=Math.max(1,ratio*sy/sx)
     const cropY=Math.max(1,1/ratio*sx/sy)
-    screen.style.setProperty('--cx',cropX)
-    screen.style.setProperty('--cy',cropY)
-    motes.style.opacity=1-dive
-    motes.style.transform='scale('+(1+dive*.7)+')'
+    screen.style.setProperty('--cx',cropX.toFixed(4))
+    screen.style.setProperty('--cy',cropY.toFixed(4))
+    if(!isTouch){
+      motes.style.opacity=1-dive
+      motes.style.transform='scale('+(1+dive*.7).toFixed(4)+')'
+    }
   }
   if(scrollY<5){
     gsap.from([hall,screen],{opacity:0,duration:.85,ease:'power2.out'})
@@ -118,6 +133,12 @@
     if(!raf&&!paused)raf=requestAnimationFrame(tick)
   }
   function tick(now){
+    if(isTouch){
+      raf=0
+      previous=0
+      update(goal)
+      return
+    }
     const dt=previous?Math.min(34,now-previous):16
     previous=now
     const delta=goal-progress
@@ -141,17 +162,17 @@
     const sy=Math.min(1,y)+(1-Math.min(1,y))*threshold
     const offset=height*.037*coverY*zoom*(1-threshold)
     const inside=1+.04*threshold+.05*settle
-    screen.style.opacity=1-range(p,.31,.32)
-    courtyard.style.opacity=arrival
-    courtyard.style.transform='scale('+zoom+')'
-    doorway.style.opacity=range(p,.56,.66)
-    doorway.style.transform='translate3d(0,'+offset+'px,0) scale('+sx+','+sy+')'
-    room.style.transform='scale('+inside/sx+','+inside/sy+')'
+    screen.style.opacity=(1-range(p,.31,.32)).toFixed(4)
+    courtyard.style.opacity=arrival.toFixed(4)
+    courtyard.style.transform='translate3d(0,0,0) scale('+zoom.toFixed(4)+')'
+    doorway.style.opacity=range(p,.56,.66).toFixed(4)
+    doorway.style.transform='translate3d(0,'+offset.toFixed(2)+'px,0) scale('+sx.toFixed(5)+','+sy.toFixed(5)+')'
+    room.style.transform='translate3d(0,0,0) scale('+(inside/sx).toFixed(5)+','+(inside/sy).toFixed(5)+')'
   }
   function resize(){
-    measure();camera(progress);photos(progress)
+    if(isTouch && stage.clientWidth===lastMeasuredW && height) return
+    measure(false);camera(progress);photos(progress)
   }
-  if(matchMedia('(pointer:coarse)').matches)ScrollTrigger.config({ignoreMobileResize:true})
   const copies=[...film.querySelectorAll('.film-copy')]
   const stops=[0,.42,.95]
   const windows=[[0,.119],[.32,.56],[.815,1]]
@@ -190,10 +211,21 @@
   film.classList.add('running')
   const observer=new ResizeObserver(resize)
   observer.observe(stage)
-  const trigger=ScrollTrigger.create({
-    trigger:film,start:'top top',end:()=>'+='+(film.offsetHeight-stage.offsetHeight),
+  const trigger = isTouch ? null : ScrollTrigger.create({
+    trigger:film,start:'top top',end:()=>'+='+travel,
     onUpdate:seek,onRefresh:seek
   })
+  // On mobile, drive updates directly from passive native scroll inside rAF for zero jitter.
+  let onTouchScroll=null
+  if(isTouch){
+    onTouchScroll=()=>{
+      const top=film.getBoundingClientRect().top
+      goal=clamp(-top/travel)
+      if(!raf&&!paused)raf=requestAnimationFrame(tick)
+    }
+    window.addEventListener('scroll',onTouchScroll,{passive:true})
+    onTouchScroll()
+  }
   function jump(i){
     const y=i===3 ? preview.getBoundingClientRect().top+scrollY : film.getBoundingClientRect().top+scrollY+(film.offsetHeight-stage.offsetHeight)*stops[i]
     if(lenis) lenis.scrollTo(y,{duration:i===0?2.2:1.65})
@@ -202,20 +234,27 @@
   Array.from(plates.children).forEach((b,i)=>b.onclick=()=>jump(i))
   replay.onclick=()=>jump(0)
   next.onclick=()=>jump(chapter+1)
-  goal=trigger.progress
-  measure()
+  goal=trigger ? trigger.progress : clamp(-film.getBoundingClientRect().top/Math.max(1,travel))
+  measure(true)
   update(goal)
   resize()
-  ScrollTrigger.refresh()
+  if(!isTouch) ScrollTrigger.refresh()
   window.addEventListener('pagehide',e=>{
     paused=true
     cancelAnimationFrame(raf)
     raf=0
-
+    if(onTouchScroll) window.removeEventListener('scroll',onTouchScroll)
     observer.disconnect()
-    if(!e.persisted) trigger.kill()
+    if(!e.persisted && trigger) trigger.kill()
   })
   window.addEventListener('pageshow',e=>{
-    if(e.persisted){ paused=false;observer.observe(stage);trigger.refresh();resize() }
+    if(e.persisted){
+      paused=false
+      observer.observe(stage)
+      if(onTouchScroll) window.addEventListener('scroll',onTouchScroll,{passive:true})
+      if(trigger) trigger.refresh()
+      measure(true)
+      resize()
+    }
   })
 })()
