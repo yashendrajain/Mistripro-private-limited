@@ -145,23 +145,19 @@ em.serif{font-size:1em}
 #film .doorway{background:#180e08}
 #film.running{height:555svh}
 @media(max-width:760px){#film.running{height:465svh}}
-/* Mobile & scroll polish: header scrim, anchor clearance, fast card visibility */
-header.site-header.is-scrolled::before{
- content:'';position:fixed;top:0;left:0;right:0;height:86px;z-index:-1;pointer-events:none;
- background:linear-gradient(to bottom,rgba(19,15,11,.84) 0%,rgba(19,15,11,.42) 55%,rgba(19,15,11,0) 100%);
-}
-section[id],article[id],footer.mega-footer{scroll-margin-top:92px}
-@media(max-width:760px){
- .brand-pill,.nav-capsule{background:#16120ef2}
- #founders .founder-card{opacity:1!important;transform:none!important}
-}
-/* Eliminate mobile scroll jitter: GPU layers, stable svh, no heavy blend/filter repaints on touch */
-.hall,.canvas-frame,.courtyard-photo,.doorway,.doorway img{
- backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);
-}
-@media(pointer:coarse),(max-width:960px){
- .canvas-frame picture,.canvas-frame canvas{filter:none}
- .motes{display:none!important}
- #film .film-stage{height:100svh;overflow:clip;overscroll-behavior-y:none;contain:layout paint style}
- #film .courtyard-photo,#film .doorway,#film .doorway img{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+/* Loading screen */
+#loader{position:fixed;inset:0;z-index:10000;display:grid;place-content:center;justify-items:center;gap:18px;background:#130f0b;color:#f6ead5;font:500 26px var(--font-sans);letter-spacing:-.04em;transition:opacity .5s,visibility .5s;animation:loaderSafety 0s 15s forwards}
+#loader span{width:min(56vw,240px);height:2px;background:#f6ead52e}
+#loader i{display:block;height:100%;background:#e6c38e;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+#loader b{font:500 12px var(--font-sans);letter-spacing:.12em;color:#e6c38e}
+#loader.is-done{opacity:0;visibility:hidden}
+@keyframes loaderSafety{to{opacity:0;visibility:hidden}}
+html.is-loading,html.is-loading body{overflow:hidden}
+
+/* Phones and tablets: drop the effects that cost the most while scrolling */
+@media(pointer:coarse){
+ .motes{display:none}
+ .hall{will-change:transform}
+ header.site-header :is(.brand-pill,.nav-capsule){backdrop-filter:none;-webkit-backdrop-filter:none}
 }

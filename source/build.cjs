@@ -304,6 +304,7 @@ for (const [page, body] of Object.entries(pages)) {
 </head>
 <body data-page="${page}" id="top">
   <a class="skip" href="#main">Skip to content</a>
+  ${page==='index'?'<div id="loader" role="status" aria-label="Loading">anekva<span><i></i></span><b>0%</b></div><noscript><style>#loader{display:none}</style></noscript>':''}
   
   <header class="site-header">
     <div class="header-bar">
@@ -359,7 +360,7 @@ for (const [page, body] of Object.entries(pages)) {
   <script defer src="motion.js"></script>
   <script defer src="site.js"></script>
   ${storyScript}
-  <script defer src="scene.js"></script>
+  <script defer src="scene.js"></script>${page === 'index' ? '<script defer src="loader.js"></script>' : ''}
 </body>
 </html>`
   fs.writeFileSync(page + '.html', html)

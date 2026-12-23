@@ -17,14 +17,14 @@ function initStory3D() {
 
   let renderer
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: mount, antialias: true, alpha: false, powerPreference: 'high-performance' })
+    renderer = new THREE.WebGLRenderer({ canvas: mount, antialias: !touch, alpha: false, powerPreference: 'high-performance' })
   } catch {
     fallback()
     return
   }
 
-  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1))
-  renderer.shadowMap.enabled = true
+  renderer.setPixelRatio(Math.min(touch ? 1.25 : 1.5, window.devicePixelRatio || 1))
+  renderer.shadowMap.enabled = !touch
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.9
@@ -356,16 +356,21 @@ function initStory3D() {
       particles.rotation.y = t * 0.03
       // Subtle living ripples across the reflective water plane
       const posAttr = waterGeo.attributes.position
-      for (let i = 0; i < posAttr.count; i++) {
+      // Still water on phones: skips re-uploading 2,400 vertices every frame
+      for (let i = 0; !touch && i < posAttr.count; i++) {
         const bx = waterBasePos[i * 3]
         const by = waterBasePos[i * 3 + 1]
         posAttr.array[i * 3 + 2] = Math.sin(bx * 0.22 + t * 0.9) * 0.16 + Math.cos(by * 0.2 + t * 0.7) * 0.14
       }
-      posAttr.needsUpdate = true
+      if (!touch) posAttr.needsUpdate = true
     }
 
     renderer.render(scene, camera)
   }
+
+  // Compile shaders and draw once now, so the first scroll into this section is ready
+  renderer.compile(scene, camera)
+  render(performance.now())
 
   // Share GSAP's frame loop so the camera draws after Lenis has moved the page
   const gsap = window.__anekvaMotion?.gsap
@@ -395,10 +400,10 @@ function fallback() {
   addEventListener('scroll',update,{passive:true})
   update()
 }
-if(reduced) fallback()
+// Build the scene during the loading screen, not in the middle of a scroll
+if (reduced) fallback()
 else {
-  const lazy=new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting){lazy.disconnect();initStory3D()}
-  },{rootMargin:'500px'})
-  lazy.observe(section)
+  window.__story3dReady = new Promise((resolve) => setTimeout(() => {
+    try { initStory3D() } finally { resolve() }
+  }, 60))
 }

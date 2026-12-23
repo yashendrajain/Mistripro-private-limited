@@ -393,17 +393,14 @@
   right: 0;
   bottom: 0;
   opacity: 0;
-  visibility: hidden;
-  transform: translateY(24px);
+  transform: translateY(36px);
   pointer-events: none;
-  transition: opacity 0.14s ease-out, transform 0.2s ease-out, visibility 0s linear 0.14s;
+  transition: opacity 0.65s var(--ease-expo), transform 0.72s var(--ease-expo);
 }
 .story3d-chapter.is-active {
   opacity: 1;
-  visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
-  transition: opacity 0.45s var(--ease-expo) 0.1s, transform 0.55s var(--ease-expo) 0.1s, visibility 0s linear 0s;
 }
 .story3d-step-tag {
   display: inline-flex;
