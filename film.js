@@ -83,7 +83,6 @@
   function measure(force=false){
     const w=stage.clientWidth
     const h=stage.clientHeight
-    // On mobile, ignore URL-bar height-only resizes so the frame never jumps mid-scroll.
     if(!force && isTouch && lastMeasuredW===w && height) return
     lastMeasuredW=w
     width=w
@@ -105,11 +104,9 @@
     const x=(width-sx)/2
     const top=(height-sy)/2+y
     const hallY=(y+height/2-centerY).toFixed(2)
-    const tx=x.toFixed(2), ty=top.toFixed(2)
-    // GPU-composited translate3d keeps both wall and projected frame locked with zero jitter.
     hall.style.transform='translate3d(-50%,-42.8%,0) translate3d(0,'+hallY+'px,0) scale('+scale.toFixed(4)+')'
     hall.style.visibility=dive>=.999?'hidden':'visible'
-    screen.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+(sx/width).toFixed(5)+','+(sy/height).toFixed(5)+')'
+    screen.style.transform='translate3d('+x.toFixed(2)+'px,'+top.toFixed(2)+'px,0) scale('+(sx/width).toFixed(5)+','+(sy/height).toFixed(5)+')'
     const ratio=16/9
     const cropX=Math.max(1,ratio*sy/sx)
     const cropY=Math.max(1,1/ratio*sx/sy)
@@ -128,17 +125,17 @@
   const smooth=x=>x*x*(3-2*x)
   const range=(p,start,end)=>smooth(clamp((p-start)/(end-start)))
   let goal=0, previous=0, raf=0, paused=false
+  // With Lenis on a mouse/trackpad the progress is already smooth: draw it in the
+  // same frame. Easing it a second time made the film trail behind and catch up.
+  const direct=!!lenis&&!matchMedia('(pointer:coarse)').matches
   function seek(self){
     goal=self.progress
-    if(!raf&&!paused)raf=requestAnimationFrame(tick)
+    if(paused)return
+    if(direct) update(goal)
+    else if(!raf)raf=requestAnimationFrame(tick)
   }
   function tick(now){
-    if(isTouch){
-      raf=0
-      previous=0
-      update(goal)
-      return
-    }
+    if(isTouch){ raf=0; previous=0; update(goal); return }
     const dt=previous?Math.min(34,now-previous):16
     previous=now
     const delta=goal-progress
@@ -215,7 +212,6 @@
     trigger:film,start:'top top',end:()=>'+='+travel,
     onUpdate:seek,onRefresh:seek
   })
-  // On mobile, drive updates directly from passive native scroll inside rAF for zero jitter.
   let onTouchScroll=null
   if(isTouch){
     onTouchScroll=()=>{
@@ -248,13 +244,6 @@
     if(!e.persisted && trigger) trigger.kill()
   })
   window.addEventListener('pageshow',e=>{
-    if(e.persisted){
-      paused=false
-      observer.observe(stage)
-      if(onTouchScroll) window.addEventListener('scroll',onTouchScroll,{passive:true})
-      if(trigger) trigger.refresh()
-      measure(true)
-      resize()
-    }
+    if(e.persisted){ paused=false;observer.observe(stage);if(onTouchScroll)window.addEventListener('scroll',onTouchScroll,{passive:true});if(trigger)trigger.refresh();measure(true);resize() }
   })
 })()

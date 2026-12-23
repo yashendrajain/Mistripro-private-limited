@@ -10,6 +10,7 @@ const navDots = [...document.querySelectorAll('[data-story-dot]')]
 const progressFill = document.querySelector('.story3d-bar-fill')
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const touch = window.matchMedia('(pointer: coarse)').matches
 
 function initStory3D() {
   if (!section || !mount) return
@@ -22,7 +23,7 @@ function initStory3D() {
     return
   }
 
-  renderer.setPixelRatio(Math.min(1.75, window.devicePixelRatio || 1))
+  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -241,23 +242,28 @@ function initStory3D() {
   const cWat = new THREE.Color()
   const cNextWat = new THREE.Color()
 
+  // Measure only when layout changes, never in the middle of a scroll frame
+  let sectionTop = 0, sectionRange = 1, width = 0, height = 0
   function resize() {
-    const rect = section.getBoundingClientRect()
-    const w = Math.max(320, rect.width)
-    const h = Math.max(360, window.innerHeight)
+    sectionTop = section.getBoundingClientRect().top + window.scrollY
+    // The canvas uses svh, so a mobile address bar sliding away does not reallocate it
+    const w = mount.clientWidth
+    const h = mount.clientHeight
+    sectionRange = Math.max(1, section.offsetHeight - h)
+    if (!w || !h || (w === width && h === height)) return
+    width = w
+    height = h
     camera.aspect = w / h
     camera.updateProjectionMatrix()
     renderer.setSize(w, h, false)
   }
+  new ResizeObserver(resize).observe(document.body)
 
   function updateScroll() {
-    const rect = section.getBoundingClientRect()
-    const total = Math.max(1, section.offsetHeight - window.innerHeight)
-    scrollP = Math.max(0, Math.min(1, -rect.top / total))
+    scrollP = Math.max(0, Math.min(1, (window.scrollY - sectionTop) / sectionRange))
   }
 
   window.addEventListener('resize', resize, { passive: true })
-  window.addEventListener('scroll', updateScroll, { passive: true })
   section.addEventListener('pointermove', (e) => {
     pointerX = (e.clientX / window.innerWidth - 0.5) * 2
     pointerY = (e.clientY / window.innerHeight - 0.5) * 2
@@ -278,21 +284,24 @@ function initStory3D() {
   resize()
   updateScroll()
 
-  let rafId = 0
   let isVisible = true
   const io = new IntersectionObserver(([entry]) => {
     isVisible = entry.isIntersecting
-    if (isVisible && !rafId) rafId = requestAnimationFrame(render)
   }, { rootMargin: '120px' })
   io.observe(section)
 
+  const beaconScale = new THREE.Vector3()
+  let last = 0
+
   function render(now) {
-    if (!isVisible) {
-      rafId = 0
-      return
-    }
+    const dt = last ? Math.min(64, now - last) : 16.7
+    last = now
+    if (!isVisible) return
     const t = now * 0.001
-    smoothP += (scrollP - smoothP) * (reduced ? 1 : 0.085)
+    // Lenis already smooths the wheel, so only a light, frame-rate independent ease here.
+    // Touch scrolling is native, so it gets a little more.
+    updateScroll()
+    smoothP += (scrollP - smoothP) * (1 - Math.exp(-dt / (window.__anekvaMotion?.lenis && !touch ? 45 : 90)))
 
     // Determine active story chapter (0..4)
     const scaled = smoothP * (states.length - 1)
@@ -339,7 +348,7 @@ function initStory3D() {
         orb.rotation.y = t * 1.2 + phase
         orb.position.y = baseY + Math.sin(t * 1.8 + phase) * 0.28
         const s = idx === chIdx ? 1.42 : 0.92
-        orb.scale.lerp(new THREE.Vector3(s, s, s), 0.1)
+        orb.scale.lerp(beaconScale.setScalar(s), 0.1)
       })
       arcMeshes.forEach((m, i) => {
         m.material.opacity = 0.28 + 0.62 * Math.max(0, Math.sin(t * 1.6 - i * 1.2))
@@ -356,10 +365,17 @@ function initStory3D() {
     }
 
     renderer.render(scene, camera)
-    rafId = requestAnimationFrame(render)
   }
 
-  rafId = requestAnimationFrame(render)
+  // Share GSAP's frame loop so the camera draws after Lenis has moved the page
+  const gsap = window.__anekvaMotion?.gsap
+  if (gsap) {
+    smoothP = scrollP
+    gsap.ticker.add(() => render(performance.now()))
+  } else {
+    const loop = (now) => { render(now); requestAnimationFrame(loop) }
+    requestAnimationFrame(loop)
+  }
 }
 
 function fallback() {

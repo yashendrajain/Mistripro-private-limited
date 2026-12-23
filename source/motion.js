@@ -17,8 +17,8 @@ const all = (s, ctx = document) => [...ctx.querySelectorAll(s)]
 let lenis = null
 if (!reduced) {
   lenis = new Lenis({
-    duration: 1.1,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    // lerp follows the wheel continuously; a fixed duration restarts on every tick
+    lerp: 0.09,
     smoothWheel: true,
     wheelMultiplier: 0.95,
   })
@@ -357,12 +357,17 @@ function initMarquee() {
   const track = $('.marquee-track')
   if (!track || reduced) return
   const anim = gsap.to(track, { xPercent: -50, duration: 24, ease: 'none', repeat: -1 })
-  track.parentElement?.addEventListener('pointerenter', () => gsap.to(anim, { timeScale: 0.25, duration: 0.35 }))
-  track.parentElement?.addEventListener('pointerleave', () => gsap.to(anim, { timeScale: 1, duration: 0.35 }))
-  lenis?.on('scroll', ({ velocity }) => {
-    const boost = 1 + Math.min(3, Math.abs(velocity) * 0.08)
-    gsap.to(anim, { timeScale: velocity < 0 ? -boost : boost, duration: 0.2, overwrite: 'auto' })
-    gsap.to(anim, { timeScale: 1, duration: 0.8, delay: 0.15, overwrite: false })
+  // One eased value per frame, instead of new competing tweens on every scroll event
+  let hover = 1, speed = 1
+  track.parentElement?.addEventListener('pointerenter', () => (hover = 0.25))
+  track.parentElement?.addEventListener('pointerleave', () => (hover = 1))
+  if (!lenis) return
+  gsap.ticker.add((time, delta) => {
+    const v = lenis.velocity
+    const boost = 1 + Math.min(3, Math.abs(v) * 0.08)
+    const target = v < -0.5 ? -boost : boost * hover
+    speed += (target - speed) * (1 - Math.exp(-delta / 180))
+    anim.timeScale(speed)
   })
 }
 
