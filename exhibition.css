@@ -139,3 +139,13 @@ em.serif{font-size:1em}
  #film .opening{bottom:6%}
  #film .opening h1{font-size:11vh}
 }
+/* Mobile & scroll polish: header scrim, anchor clearance, fast card visibility */
+header.site-header.is-scrolled::before{
+ content:'';position:fixed;top:0;left:0;right:0;height:86px;z-index:-1;pointer-events:none;
+ background:linear-gradient(to bottom,rgba(19,15,11,.84) 0%,rgba(19,15,11,.42) 55%,rgba(19,15,11,0) 100%);
+}
+section[id],article[id],footer.mega-footer{scroll-margin-top:92px}
+@media(max-width:760px){
+ .brand-pill,.nav-capsule{background:#16120ef2}
+ #founders .founder-card{opacity:1!important;transform:none!important}
+}
