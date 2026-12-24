@@ -1,6 +1,6 @@
 const urls=require('./links.json')
 const word='<b class="word">mistri<span>pro</span></b>'
-const logo='<a href="index.html" class="logo" aria-label="MistriPro home">'+word+'</a>'
+const logo='<a href="./" class="logo" aria-label="MistriPro home">'+word+'</a>'
 const roleCards=['customer','worker'].map(r=>`<a class="choice" href="${r}.html"><img src="assets/${r}.webp" alt=""><strong>As a ${r} ↗</strong></a>`).join('')
 const drawer=links=>`<div id="drawer" inert aria-hidden="true"><div class="wrap drop"><div class="jumpLinks">${links}<a href="contact.html">Contact us</a><a href="links.html">All links ↗</a></div>${roleCards}</div></div>`
 const splash=`<div class="splash" aria-hidden="true"><div>${word}<svg viewBox="0 0 240 36"><path pathLength="1" d="M7 24Q78 2 227 8L54 28Q103 18 190 22"/></svg><svg class="mallet" viewBox="0 0 60 60"><path d="M12 53 7 48 34 21l6 6ZM28 15l9-9 10 2 9 9-5 5-6-3-9 9z"/></svg></div></div>`
