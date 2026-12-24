@@ -10,7 +10,7 @@ async function test(){
  const find=s=>d.querySelector(s)
  if(find('.handoff')){
   find('#identity').value='test@example.com';find('.handoff button').click()
-  if(!find('.nextStep a')?.href.includes('topic=App%20access')||find('#identity').value)out.textContent+=' handoff failed'
+  if(find('.nextStep a')?.href!==find('.handoff').action||find('#identity').value)out.textContent+=' handoff failed'
   find('.nextStep button')?.click()
  }
  if(page==='index'){

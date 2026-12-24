@@ -135,3 +135,4 @@ header:has(#drawer[aria-hidden=false]){background:white}
  .rise,.captions article,.bend,.photo{opacity:1!important;transform:none!important}
  .fix{position:static}
 }
+.jumpLinks .menuDownload{grid-column:1/-1;display:flex;align-items:center;justify-content:center;background:#141414;color:white;border-radius:30px;font-size:16px;letter-spacing:-.02em;min-height:46px;margin-top:8px}.jumpLinks .menuDownload:hover{background:#cc0808;color:white}

@@ -1,5 +1,5 @@
 """MistriPro local website and enquiry inbox. No public admin endpoints."""
-from source.contact import receive
+from api.contact import receive
 import argparse, json, sqlite3, os, re, time
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, HTTPServer

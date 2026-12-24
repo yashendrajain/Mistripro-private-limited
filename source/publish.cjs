@@ -40,5 +40,14 @@ for(const name of ['base.css','brand.css','font.css','studio.css','motion.css','
  else fs.copyFileSync(name,dest+name)
 }
 fs.cpSync('assets',dest+'assets',{recursive:true,filter:name=>!name.includes('/.')})
-fs.copyFileSync('source/not-found.htm',dest+'404.html')
+const config=require('./links.json')
+const store=config.storeLive?'<a class="plain" href="'+config.play+'">Google Play ↗</a>':''
+fs.writeFileSync(dest+'404.html',fs.readFileSync('source/not-found.htm','utf8').replace('{{STORE}}',store))
+if(config.storeLive){
+ for(const file of fs.readdirSync(dest).filter(f=>f.endsWith('.html'))){
+  const source=fs.readFileSync(dest+file,'utf8')
+  assert(source.split('href="'+config.play+'"').length-1 >= (file==='404.html'?1:2), file+' missing Play links')
+  if(['customer.html','worker.html'].includes(file))assert(source.includes('class="handoff" action="'+config.play+'"')&&!source.includes('data-enquiry'),file)
+ }
+}
 console.log('Verified metadata, structured data, images and clean URLs on',titles.size,'pages.')
