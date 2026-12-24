@@ -1,3 +1,95 @@
+# MistriPro (https://www.mistriproind.com/)
+# Allow search engines and AI assistants (Google, Gemini, Claude, ChatGPT, DeepSeek, Grok, Perplexity, Bing)
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: Grok
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
+Allow: /customer
+Allow: /worker
+Allow: /links
+Allow: /projects
+Allow: /brand
+Allow: /mistripro
+Allow: /about
+Allow: /team
+Allow: /blog
+Allow: /terms
+Allow: /privacy
+Allow: /copyright
+Allow: /registration
+Allow: /contact
+Allow: /mason-in-surat
+Allow: /plumber-in-surat
+Allow: /electrician-in-surat
+Allow: /carpenter-in-surat
+
+# Sitemap
 Sitemap: https://www.mistriproind.com/sitemap.xml
+
+# Website URLs
+# https://www.mistriproind.com/customer
+# https://www.mistriproind.com/worker
+# https://www.mistriproind.com/links
+# https://www.mistriproind.com/projects
+# https://www.mistriproind.com/brand
+# https://www.mistriproind.com/
+# https://www.mistriproind.com/mistripro
+# https://www.mistriproind.com/about
+# https://www.mistriproind.com/team
+# https://www.mistriproind.com/blog
+# https://www.mistriproind.com/terms
+# https://www.mistriproind.com/privacy
+# https://www.mistriproind.com/copyright
+# https://www.mistriproind.com/registration
+# https://www.mistriproind.com/contact
+# https://www.mistriproind.com/mason-in-surat
+# https://www.mistriproind.com/plumber-in-surat
+# https://www.mistriproind.com/electrician-in-surat
+# https://www.mistriproind.com/carpenter-in-surat
