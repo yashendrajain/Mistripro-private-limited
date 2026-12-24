@@ -1,7 +1,7 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const pages=fs.readdirSync('.').filter(f=>f.endsWith('.html'))
-assert.equal(pages.length,12)
+assert.equal(pages.length,15)
 let count=0
 for(const name of pages){
  const page=fs.readFileSync(name,'utf8')

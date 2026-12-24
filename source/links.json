@@ -1,0 +1,12 @@
+{
+  "preview":true,
+  "play": "https://play.google.com/store/apps/details?id=com.mistripro.app",
+  "website": "https://mistripro.vercel.app",
+  "legal": "https://mistripro.vercel.app/legal",
+  "social": {
+    "Instagram":"https://example.com/instagram/mistripro",
+    "LinkedIn":"https://example.com/linkedin/mistripro",
+    "YouTube":"https://example.com/youtube/mistripro",
+    "Facebook":"https://example.com/facebook/mistripro"
+  }
+}

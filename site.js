@@ -14,11 +14,8 @@ const flows=[
 [['Find the right skill','Search by trade or a familiar Hinglish term. Filter nearby workers by distance, skill and availability.'],['Book an inspection','Add your site location and a photo. Pay the ₹99 inspection fee via Razorpay or your MistriPro wallet. When a worker accepts, their details appear in My Bookings.'],['Agree on a quote','Share the arrival code when the worker reaches the site. Discuss the scope, materials and labour price before approving any work.'],['Confirm the finish','Check the work and pay the worker directly. Share the completion code to close the job, download a PDF invoice and leave a rating.']],
 [['Set up your profile','Select your skills and submit your identity details for verification. The worker dashboard opens after approval.'],['Choose when to work','Go online to appear in nearby searches. Review incoming job alerts and accept or decline within five minutes.'],['Inspect the site','Check the address and site photo in My Jobs. Enter the customer’s arrival code on site and agree on the scope and price together.'],['Close the job','Collect your agreed payment directly and enter the completion code. Track milestones in Earnings and use the Worker Academy for training.']]]
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-function menu(open){$('#menu').setAttribute('aria-expanded',open);$('#menu').innerHTML=icon(open?'close':'menu');$('#nav').classList.toggle('open',open)}
-$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 const params=new URLSearchParams(location.search), reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
-document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false)})
+
 if(page==='index'){
  const m=$('.model'),town=$('.town'),frames=[town.src]
  let angle=0,base=0,start=null,y=0
