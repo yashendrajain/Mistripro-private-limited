@@ -1,5 +1,5 @@
 ;(()=>{
-  const request='contact.html?topic=Project%20quotation'
+  const request='contact?topic=Project%20quotation'
   const skill=document.querySelector('#skill')
   if(skill){
     const examples=all('[data-skill]'), more=$('#more')
@@ -97,7 +97,7 @@
       article.querySelector('small').textContent=job.area
       article.querySelector('h3').textContent=job.trade
       article.querySelector('p').textContent=job.description
-      article.querySelector('a').href='contact.html?topic=Worker%20registration&skill='+encodeURIComponent(job.trade)+'&crew='+encodeURIComponent('I am interested in project #'+job.id+' in '+job.area+'. ')+'#write'
+      article.querySelector('a').href='contact?topic=Worker%20registration&skill='+encodeURIComponent(job.trade)+'&crew='+encodeURIComponent('I am interested in project #'+job.id+' in '+job.area+'. ')+'#write'
       grid.append(article)
     }
     search.oninput=()=>{

@@ -11,7 +11,8 @@ for(const name of pages){
  for(const [,link] of page.matchAll(/\s(?:href|src)="([^"]*)"/g)){
   if(/^(https?:|mailto:|tel:)/.test(link))continue
   const [path,id]=link.split('#')
-  const file=path.split('?')[0]||name
+  const raw=path.split('?')[0]||name
+  const file=fs.existsSync(raw)?raw:(fs.existsSync(raw+'.html')?raw+'.html':raw)
   assert.ok(fs.existsSync(file),name+' missing '+link)
   if(id)assert.ok(fs.readFileSync(file,'utf8').includes('id="'+id+'"'),name+' missing target '+link)
   count++
