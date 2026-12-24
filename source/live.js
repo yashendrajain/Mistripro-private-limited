@@ -14,7 +14,7 @@ function box(x,y,z,w,h,l,c,r=0,b=0){return put(r?new RoundedBoxGeometry(w,h,l,1,
 function ball(x,y,z,w,h,l,c){let m=put(new T.SphereGeometry(1,14,10),c,x,y,z);m.scale.set(w,h,l);return m}
 function cyl(x,y,z,r,h,c,a=0,b=0){return put(new T.CylinderGeometry(r,r,h,18),c,x,y,z,a,0,b)}
 function group(x,y,z,b,fn){let p=current;current=new T.Group();current.position.set(x,y,z);current.rotation.y=b;p.add(current);fn();current=p}
-const white=0xfff9ed,navy=0x243953,blue=0x1557ed,glass=0x477598,red=0xf46a34,yellow=0xffad19,gray=0xd4dce1,wood=0xab5e30,pi=Math.PI
+const white=0xfff9ed,navy=0x243953,blue=0xdb0001,glass=0x477598,red=0xf46a34,yellow=0xffad19,gray=0xd4dce1,wood=0xab5e30,pi=Math.PI
 if(hero){
 box(0,-.35,0,9.8,.68,9.8,0xe5ebfa,.32)
 box(0,-.035,0,9.77,.21,9.77,0x586777,.1)
@@ -59,7 +59,7 @@ if(k&&!side){box(0,y+.06,Z+.19,W-.15,.12,.55,white,.018);box(0,y+.3,Z+.42,W-.24,
 house(-2.79,-2.72,2.72,2.42,2,0xffbf65,blue,false)
 house(.27,-2.51,2.63,2.57,3,white,blue,false)
 house(-2.68,.48,2.86,2.39,2,0xffdfae,0xf35d31,true)
-house(.46,.48,2.34,2.36,1,0x4993ff,blue,true)
+house(.46,.48,2.34,2.36,1,0xeb3c32,blue,true)
 for(let [x,z,s] of [[-4.22,2.02,.94],[-1.03,2.08,.66],[2.13,1.85,.98],[2.14,-.81,.72],[2.18,-3.92,1.1],[-4.21,-.86,1.1],[-.99,-.86,.92],[-1.22,-4.17,1]])tree(x,z,s)
 for(let i=0;i<12;i++)ball(-4.52,.41,i*.52-4.1,.29,.28+rand()*.15,.36,0x73ab37)
 flowers(.18,.325,2.51,1.23);flowers(2.51,.325,-2.12,1.11)
@@ -99,14 +99,14 @@ for(let i of [-1,1])group(i*2.22,i*.42,-i*.64,i*.18,()=>{
 ball(0,1.6,0,1.73,1.84,1.73,i===1?blue:yellow);box(0,-1.86,0,4.4,2.95,3.35,i===1?blue:yellow,1.25)
 box(0,-2,1.67,1.6,.3,.12,white,.06)})
 }else if(kind==='blog'){
-for(let i=0;i<3;i++)group(0,i*1.77-1.8,0,i%2?.22:-.13,()=>{let c=[blue,yellow,0x1253c3][i];box(0,0,0,8,1.5,6,c,.25);box(.12,0,.07,7.95,1.04,6,white,.13);box(-3.91,0,0,.54,1.44,6,c,.2);box(1.66,.3,3.15,.8,.13,1.1,red,.04)})
+for(let i=0;i<3;i++)group(0,i*1.77-1.8,0,i%2?.22:-.13,()=>{let c=[blue,yellow,0xa50c12][i];box(0,0,0,8,1.5,6,c,.25);box(.12,0,.07,7.95,1.04,6,white,.13);box(-3.91,0,0,.54,1.44,6,c,.2);box(1.66,.3,3.15,.8,.13,1.1,red,.04)})
 }else if(kind==='privacy'){
 box(0,-1,0,7,5.65,2.6,blue,.72)
 put(new T.TorusGeometry(2.22,.57,16,60,pi),gray,0,2.02,0)
 for(let i of [-1,1])cyl(i*2.22,1.82,0,.57,.66,gray)
 cyl(0,-.52,1.31,.71,.25,white,pi/2);box(0,-1.4,1.31,.55,1.61,.28,white,.13)
 }else if(kind==='copyright'){
-cyl(0,0,0,4.75,1.5,blue,pi/2);ring(0,0,.75,4.13,.2,0x649fff)
+cyl(0,0,0,4.75,1.5,blue,pi/2);ring(0,0,.75,4.13,.2,0xf9b396)
 put(new T.TorusGeometry(2.33,.47,18,64,pi*1.55),white,0,0,.92,0,0,pi*.225)
 }else if(kind==='about'){
 for(let i=-1;i<=1;i++){let y=1.9+i*.94;box(i*2.65,y-3,0,2.35,y*2,4.7,i===1?blue:0x85bdff,.29)}

@@ -1,24 +1,27 @@
-# Anekva and MistriPro
+# MistriPro website
 
-Open index.html directly in a modern browser. The ten generated pages, model frames, app previews, styles and JavaScript bundles work locally. Keep assets and the root files together. For deployment, serve the HTML, CSS, JS, licence files, assets and .nojekyll from the same directory on a static host. Hosted same-origin navigation enables native page transitions in supporting browsers.
+Open index.html directly for the offline edition. Its forms create email drafts addressed to mistripro.ind@gmail.com. No message is sent automatically.
 
-## Editing in Antigravity
+## Local inbox edition
 
-- Edit source/build.cjs for site copy, URLs, metadata and shared page templates. Run `node source/build.cjs` from the project root after edits. This rewrites the ten HTML pages.
-- base.css and studio.css contain the component styles. film.css sets the visual theme, responsive layout and motion preferences. site.js contains the form, filters, calculator, role switch, crew controls and model input.
-- Edit source/motion.js for the GSAP, ScrollTrigger, Smooothy and Lenis interactions, or source/live.js for the Three.js models. Use Node.js 20+ and run `npm install` then `npm run build` to regenerate all pages and bundles.
-- Run `npm test` for page, fragment and asset checks. Review the animated menu, sliders, tour and contact flow on physical devices before release.
+From this directory run python3 serve.py and visit http://127.0.0.1:8190/ on this computer. This version stores enquiries locally in ../MistriPro-private/requests.sqlite3 and does not send email. Keep that folder private and outside any shared web directory. The server listens on loopback only. Use fictional details for testing.
 
-## Launch review
+Review saved requests from this folder with python3 serve.py --inbox
+After obtaining permission to list a project, publish a separate anonymous summary. Replace 1 with an existing project quotation or contractor request number.
 
-The forms open a draft addressed to hello@anekva.com. Confirm the mailbox and test delivery before launch. There is no automatic mailing list, server submission, app login or real booking on this marketing site. The map, pricing example and availability controls are demonstrations.
+    python3 serve.py --open-job 1 "Mason" "Surat" "Repair an internal brick wall"
+    python3 serve.py --close-job 1
 
-Confirm the product terms, fees, privacy text and MISTRIPRO registration details before publishing. No independent verification of the Udyam record is implied. Use only approved, redacted app screenshots when replacing assets.
+Only the supplied trade, general locality, summary and job number appear on the local board. Do not publish names, phone numbers, private addresses or contact details. Worker registrations, appointment requests, collaboration enquiries and expressions of interest require manual follow-up.
 
-Bundled libraries include Three.js, Lenis and Smooothy (see corresponding licence files) and GSAP (https://gsap.com/standard-license/). All scripts and media needed by the pages are served locally.
+## Editing
 
-## Cinematic homepage
+Change content in source/build.cjs and source/sections.cjs then run node source/build.cjs to regenerate all 12 pages. Edit market.js and site.js for interactions. The visual system is in brand.css, base.css and studio.css. Public Sans is bundled locally with OFL.txt. The brand guide includes the original logo and downloadable font. Photos of the workers are AI illustrations. Vipin's portrait and the app screens were supplied. Jatin is represented by initials.
 
-The static site is ready to serve. Use python3 -m http.server 8177 --bind 127.0.0.1 in the website directory for a local preview.
-Edit source/film.html for the hero and app tour markup, film.css for layout and film.js for frame loading and timing.
-The gallery uses three still photographs. Scroll controls zoom and opacity. The central doorway expands to reveal the finished interior. Optional audio starts on request.
+For changes to the Three.js model, install three@0.170.0 and esbuild@0.28.1 as development dependencies. Run npx esbuild source/live.js --bundle --minify --outfile=scene.js. The compiled file is already included.
+
+## Before launch
+
+The proposed company name is pending incorporation. Confirm enterprise records, app fees, refund policies, legal copy and availability with the team. The 25-category list retains the first 25 entries from the supplied Studio site. Verify against the current app. The website does not connect to app accounts, payments or real-time worker availability.
+
+Static hosting needs the HTML, stylesheets, scripts, assets, OFL.txt and THREE-LICENSE.txt. Keep source, serve.py and the private database off the public web root. For production inbox access, integrate a hosted API with authentication, privacy controls, rate limits, HTTPS, retention and backups. The local preview server is for development.

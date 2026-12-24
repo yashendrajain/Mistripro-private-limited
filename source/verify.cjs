@@ -1,7 +1,7 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const pages=fs.readdirSync('.').filter(f=>f.endsWith('.html'))
-assert.equal(pages.length,10)
+assert.equal(pages.length,12)
 let count=0
 for(const name of pages){
  const page=fs.readFileSync(name,'utf8')
@@ -19,6 +19,3 @@ for(const name of pages){
 }
 for(let i=0;i<48;i++)assert.ok(fs.existsSync('assets/town'+String(i).padStart(2,'0')+'.webp'))
 console.log('Checked',pages.length,'pages,',count,'local references and 48 model frames.')
-for(const name of ['arch','courtyard','room'])assert.ok(fs.statSync('assets/film/'+name+'.webp').size>0)
-assert.equal(fs.readdirSync('assets/film').length,3)
-assert.ok(!/<(video|canvas)\b/.test(fs.readFileSync('source/film.html','utf8')))
