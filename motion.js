@@ -20,16 +20,6 @@
    if(opened()&&!drawer.contains(e.target)&&!btn.contains(e.target))setMenu(false)
  })
  window.addEventListener('pageshow',e=>{if(e.persisted)setMenu(false)})
- const form=$('.handoff')
- if(form){
-   const field=$('#identity')
-   form.onsubmit=e=>{
-     e.preventDefault()
-     field.value=''
-     location.assign(form.action)
-   }
-   window.addEventListener('pagehide',()=>field.value='')
- }
  const splash=$('.splash')
  if(splash){
    try{

@@ -11,7 +11,7 @@ const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'
 const page=document.body.dataset.page
 const list=items=>items.map(([h,p],i)=>`<div class="line"><small>0${i+1}</small><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')
 const flows=[
-[['Find the right skill','Search by trade or a familiar Hinglish term. Filter nearby workers by distance, skill and availability.'],['Book an inspection','Add your site location and a photo. Pay the ₹99 inspection fee via Razorpay or your MistriPro wallet. When a worker accepts, their details appear in My Bookings.'],['Agree on a quote','Share the arrival code when the worker reaches the site. Discuss the scope, materials and labour price before approving any work.'],['Confirm the finish','Check the work and pay the worker directly. Share the completion code to close the job, download a PDF invoice and leave a rating.']],
+[['Find the right skill','Search by trade or a familiar Hinglish term. Filter nearby workers by distance, skill and availability.'],['Book an inspection','Add your site location and a photo. Pay the ₹99 connection fee via Razorpay or your MistriPro wallet. When a worker accepts, their details appear in My Bookings.'],['Agree on a quote','Share the arrival code when the worker reaches the site. Discuss the scope, materials and labour price before approving any work.'],['Confirm the finish','Check the work and pay the worker directly. Share the completion code to close the job, download a PDF invoice and leave a rating.']],
 [['Set up your profile','Select your skills and submit your identity details for verification. The worker dashboard opens after approval.'],['Choose when to work','Go online to appear in nearby searches. Review incoming job alerts and accept or decline within five minutes.'],['Inspect the site','Check the address and site photo in My Jobs. Enter the customer’s arrival code on site and agree on the scope and price together.'],['Close the job','Collect your agreed payment directly and enter the completion code. Track milestones in Earnings and use the Worker Academy for training.']]]
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const params=new URLSearchParams(location.search), reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
@@ -45,8 +45,6 @@ if(page==='mistripro'){
  search.oninput=filter
  const q={bolt:'electrician',tool:'plumber',hammer:'carpenter',paint:'painter',hat:'mason',ac:'AC technician',leaf:'gardener'}
  if(Object.hasOwn(q,params.get('trade'))){search.value=q[params.get('trade')];filter()}
- const inputs=all('.receipt input')
- for(const el of inputs)el.oninput=()=>{$('#sum').textContent=inputs.some(e=>!e.validity.valid)?'Check amounts':(99+inputs.reduce((s,i)=>s+Number(i.value),0)).toLocaleString('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2})}
  all('[data-slide]').forEach(b=>b.onclick=()=>$('#screen'+b.dataset.slide).scrollIntoView({block:'center'}))
 }
 if(page==='blog'){
@@ -57,7 +55,7 @@ if(page==='contact'){
  const form=$('form'),topic=form.elements.topic
  const value=params.has('to')?params.get('to')+' Jain':params.get('topic')
  if([...topic.options].some(o=>o.value===value))topic.value=value
- form.onsubmit=e=>{e.preventDefault();const f=new FormData(form),topic=f.get('topic'),to=topic==='Jatin Jain'?'jatin@mistriproind.com':topic==='Vipin Jain'?'vipin@mistriproind.com':'support@mistriproind.com';location.href='mailto:'+to+'?subject='+encodeURIComponent(topic)+'&body='+encodeURIComponent([...f].filter(([k])=>!['topic','name','email','message'].includes(k)).map(([k,v])=>k+' — '+v).join('\n')+'\n'+f.get('message')+'\n\n'+f.get('name')+'\n'+f.get('email'))}
+
 }
 if(page==='registration')$('#copy').onclick=async()=>{
  const number=$('dd').innerText

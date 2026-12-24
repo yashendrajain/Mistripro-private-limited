@@ -1,35 +1,22 @@
 # MistriPro website
 
-Open index.html directly for the offline edition. Its forms create email drafts addressed to support@mistriproind.com. No message is sent automatically.
+Run from this folder using Python 3 and Node.js 20 or newer.
 
-## Local inbox edition
+    node source/build.cjs
+    node source/verify.cjs
+    python3 serve.py --port 8191
 
-From this directory run python3 serve.py and visit http://127.0.0.1:8190/ on this computer. This version stores enquiries locally in ../MistriPro-private/requests.sqlite3 and does not send email. Keep that folder private and outside any shared web directory. The server listens on loopback only. Use fictional details for testing.
-
-Review saved requests from this folder with python3 serve.py --inbox
-After obtaining permission to list a project, publish a separate anonymous summary. Replace 1 with an existing project quotation or contractor request number.
-
-    python3 serve.py --open-job 1 "Mason" "Surat" "Repair an internal brick wall"
-    python3 serve.py --close-job 1
-
-Only the supplied trade, general locality, summary and job number appear on the local board. Do not publish names, phone numbers, private addresses or contact details. Worker registrations, appointment requests, collaboration enquiries and expressions of interest require manual follow-up.
+Open http://127.0.0.1:8191/ in a browser. Static HTML also works from the folder for viewing. Cookies, direct email and project endpoints require a server.
 
 ## Editing
 
-Change content in source/build.cjs and source/sections.cjs then run node source/build.cjs to regenerate all 15 pages. Edit market.js and site.js for interactions. The visual system is in brand.css, base.css and studio.css. Public Sans is bundled locally with OFL.txt. The brand guide includes the original logo and downloadable font. Photos of the workers are AI illustrations. Vipin's portrait and the app screens were supplied. Jatin is represented by initials.
+- Edit source/build.cjs, source/content.cjs, source/sections.cjs and source/navigation.cjs, then rebuild. Shared browser interactions are in site.js, motion.js, market.js and polish.js. The Three.js scene is bundled in scene.js with its editable entry in source/live.js.
+- Check the public Android listing in source/links.json before launch. Replace example social URLs only with official profiles. Example URLs render as Coming soon. Both entry pages validate input locally, clear it and show a store button. Sign-in occurs inside the app.
+- The old local projects database remains separate. The hosted project list starts empty. For approved public job briefs only, populate api/jobs.json with objects containing id, trade, area and description. Do not publish contact details. The preview server uses its legacy local board. Neither server saves new messages in SQLite.
+- Confirm business status, coverage, verification, cancellation and privacy practices with the founders and legal adviser. The corporate name is marked proposed. The screenshots have redactions and the trade pictures are illustrative.
 
-For changes to the Three.js model, install three@0.170.0 and esbuild@0.28.1 as development dependencies. Run npx esbuild source/live.js --bundle --minify --outfile=scene.js. The compiled file is already included.
+## Hosting and email
 
-## Before launch
+Use the MistriPro folder as the Vercel project root. The included vercel.json builds the static pages to public and uses Python endpoints under api. Connect www.mistriproind.com with HTTPS and redirect the bare domain to it. For another domain update source/seo.cjs, source/links.json and the allowed origins in api/contact.py. Keep domain and key configuration outside the public directory.
 
-The proposed company name is pending incorporation. Confirm enterprise records, app fees, refund policies, legal copy and availability with the team. The 25-category list retains the first 25 entries from the supplied Studio site. Verify against the current app. The website does not connect to app accounts, payments or real-time worker availability.
-
-Static hosting needs the HTML, stylesheets, scripts, assets, OFL.txt and THREE-LICENSE.txt. Keep source, serve.py and the private database off the public web root. For production inbox access, integrate a hosted API with authentication, privacy controls, rate limits, HTTPS, retention and backups. The local preview server is for development.
-
-## Navigation, access and motion
-
-Edit source/links.json to replace the preview Google Play URL, app website, legal URL and four example social addresses. Set preview to false only after confirming the Play listing. Run node source/build.cjs and node source/verify.cjs. Links using example.com appear as Coming soon. The app ID from the manual returned a missing listing in the browser test. The two entry pages redirect to Google Play without storing or forwarding the typed value. They do not authenticate anyone.
-
-The header and footer wordmarks use text. Keep assets/logo.webp for the original artwork download only. motion.css and motion.js handle the menu, transitions, photo effects and once-per-session home introduction. Reduced motion is supported.
-
-The optional Aadhaar wording is draft policy text. This site does not implement identity verification. Confirm legal requirements and the actual app consent, access controls, retention and alternative verification process before publishing. Never put identity documents in this local inbox.
+Verify mistriproind.com with Resend, enable its sending DNS records, check that the support inbox receives email, then add RESEND_API_KEY as a private server environment variable and redeploy. Apply a hosting rate limit to POST /api/contact. The form sends plain text only to support@mistriproind.com with the visitor as Reply-To. No keys ship in this package. A missing key returns 503. Confirm acceptance and inbox delivery with an authorised test after setup. Email support links open the visitor’s mail app.

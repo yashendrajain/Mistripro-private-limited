@@ -1,4 +1,1 @@
-{
-  "cleanUrls": true,
-  "trailingSlash": false
-}
+{"cleanUrls":true,"trailingSlash":false,"buildCommand":"node source/build.cjs && node source/verify.cjs && mkdir -p public && cp -R assets *.html *.css *.js *.txt sitemap.xml public/","outputDirectory":"public"}

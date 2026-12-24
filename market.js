@@ -1,5 +1,5 @@
 ;(()=>{
-  const request='contact?topic=Project%20quotation'
+  const request='contact?topic=Project%20enquiry'
   const skill=document.querySelector('#skill')
   if(skill){
     const examples=all('[data-skill]'), more=$('#more')
@@ -18,8 +18,8 @@
   if(page==='contact'){
     const topic=$('form').elements.topic
     const templates={
-      'Worker registration':['Trade','Locality','Experience','Expected daily rate'],
-      'Project quotation':['Trade','Locality','Preferred date'],
+      'Worker registration':['Trade','Locality','Experience'],
+      'Project enquiry':['Trade','Locality','Preferred date'],
       'Contractor enquiry':['Trade','Locality','Crew size','Preferred date'],
       Appointment:['Preferred date','Preferred time','Meeting purpose'],
       Partnership:['Organisation','City']
@@ -48,7 +48,7 @@
   }
   if(page==='mistripro'){
     const send=document.createElement('a')
-    send.className='plain';send.textContent='Request a crew quote ↗'
+    send.className='plain';send.textContent='Connect with a crew ↗'
     const refresh=()=>{
       const summary=all('.counter').filter(r=>+r.querySelector('output').value).map(r=>r.dataset.trade+' × '+r.querySelector('output').value)
       send.hidden=!summary.length
@@ -76,7 +76,7 @@
   }
 })()
 ; (async()=>{
-  if(!['projects','contact'].includes(page)||location.protocol==='file:')return
+  if(page!=='projects'||location.protocol==='file:')return
   let jobs
   try{
     const response=await fetch('api/jobs')
@@ -107,24 +107,5 @@
     }
     search.oninput()
     return
-  }
-  const form=$('form'),submit=form.querySelector('button'),status=document.createElement('output')
-  status.setAttribute('aria-live','polite')
-  submit.after(status)
-  submit.textContent='Save request locally'
-  form.querySelector('p').firstChild.textContent='Local preview. Saves to the private inbox on this computer. No email is sent. '
-  form.onsubmit=async e=>{
-    e.preventDefault()
-    submit.disabled=true
-    status.textContent='Saving…'
-    try{
-      const response=await fetch('api/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
-      if(!response.ok)throw Error()
-      const receipt=await response.json()
-      status.textContent='Saved in the local inbox as request #'+receipt.reference+'. Awaiting review.'
-      submit.hidden=true
-      form.addEventListener('input',()=>{submit.hidden=false;status.textContent=''},{once:true})
-    }catch{status.textContent='Could not save. Keep this draft and contact support@mistriproind.com.'}
-    finally{submit.disabled=false}
   }
 })()
