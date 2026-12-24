@@ -57,7 +57,7 @@ if(page==='contact'){
  const form=$('form'),topic=form.elements.topic
  const value=params.has('to')?params.get('to')+' Jain':params.get('topic')
  if([...topic.options].some(o=>o.value===value))topic.value=value
- form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);location.href='mailto:mistripro.ind@gmail.com?subject='+encodeURIComponent(f.get('topic'))+'&body='+encodeURIComponent([...f].filter(([k])=>!['topic','name','email','message'].includes(k)).map(([k,v])=>k+' — '+v).join('\n')+'\n'+f.get('message')+'\n\n'+f.get('name')+'\n'+f.get('email'))}
+ form.onsubmit=e=>{e.preventDefault();const f=new FormData(form),topic=f.get('topic'),to=topic==='Jatin Jain'?'jatin@mistriproind.com':topic==='Vipin Jain'?'vipin@mistriproind.com':'support@mistriproind.com';location.href='mailto:'+to+'?subject='+encodeURIComponent(topic)+'&body='+encodeURIComponent([...f].filter(([k])=>!['topic','name','email','message'].includes(k)).map(([k,v])=>k+' — '+v).join('\n')+'\n'+f.get('message')+'\n\n'+f.get('name')+'\n'+f.get('email'))}
 }
 if(page==='registration')$('#copy').onclick=async()=>{
  const number=$('dd').innerText

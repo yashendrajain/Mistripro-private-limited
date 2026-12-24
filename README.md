@@ -1,6 +1,6 @@
 # MistriPro website
 
-Open index.html directly for the offline edition. Its forms create email drafts addressed to mistripro.ind@gmail.com. No message is sent automatically.
+Open index.html directly for the offline edition. Its forms create email drafts addressed to support@mistriproind.com. No message is sent automatically.
 
 ## Local inbox edition
 

@@ -124,7 +124,7 @@
       status.textContent='Saved in the local inbox as request #'+receipt.reference+'. Awaiting review.'
       submit.hidden=true
       form.addEventListener('input',()=>{submit.hidden=false;status.textContent=''},{once:true})
-    }catch{status.textContent='Could not save. Keep this draft and contact mistripro.ind@gmail.com.'}
+    }catch{status.textContent='Could not save. Keep this draft and contact support@mistriproind.com.'}
     finally{submit.disabled=false}
   }
 })()
