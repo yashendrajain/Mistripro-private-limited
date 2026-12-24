@@ -76,8 +76,9 @@ function scrollUpdate(){
  const H=innerHeight
  $('header').classList.toggle('scrolled',scrollY>32)
  document.documentElement.style.setProperty('--pct',Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-H)))
- if(!reduced)floaters.forEach((el,i)=>{
+ if(!reduced&&innerWidth>700)floaters.forEach((el,i)=>{
   const b=el.parentElement.getBoundingClientRect(),d=(H/2-b.top-b.height/2)/H
+  if(b.bottom< -100||b.top>H+100)return
   const px=el.matches('.model')?20:el.matches('.mobile-shot img')?10:32
   el.style.setProperty('--dy',Math.min(1,Math.max(-1,d))*px*(i%2===0?1:-1)+'px')
  })
@@ -107,7 +108,8 @@ for(const canvas of all('.band canvas')){
    ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(5,0);ctx.moveTo(1,-4);ctx.lineTo(5,0);ctx.lineTo(1,4);ctx.stroke();ctx.restore()
   }
  }
- function tick(t){if(!active||reduced||document.hidden){raf=0;return}draw(t);raf=requestAnimationFrame(tick)}
+ let lastPaint=-100
+ function tick(t){if(!active||reduced||document.hidden){raf=0;return}if(t-lastPaint>32){draw(t);lastPaint=t}raf=requestAnimationFrame(tick)}
  function wake(){if(!raf&&!reduced&&active)raf=requestAnimationFrame(tick)}
  new ResizeObserver(resize).observe(host)
  new IntersectionObserver(([e])=>{active=e.isIntersecting;wake()}).observe(host)

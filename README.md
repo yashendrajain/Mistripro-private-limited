@@ -1,22 +1,27 @@
-# MistriPro website
+# MistriPro India · Website release
 
-Run from this folder using Python 3 and Node.js 20 or newer.
+## Where to start
 
-    node source/build.cjs
-    node source/verify.cjs
-    python3 serve.py --port 8191
+The editable project root is MistriPro. The public folder contains the generated HTML, assets, robots.txt, sitemap.xml and 404 page. Do not upload the whole source tree to a public document root. Keep the previous release available for rollback.
 
-Open http://127.0.0.1:8191/ in a browser. Static HTML also works from the folder for viewing. Cookies, direct email and project endpoints require a server.
+Run with Node 20 or later and Python 3 from the MistriPro folder.
 
-## Editing
+    node source/publish.cjs
+    python3 source/preview.py
 
-- Edit source/build.cjs, source/content.cjs, source/sections.cjs and source/navigation.cjs, then rebuild. Shared browser interactions are in site.js, motion.js, market.js and polish.js. The Three.js scene is bundled in scene.js with its editable entry in source/live.js.
-- Check the public Android listing in source/links.json before launch. Replace example social URLs only with official profiles. Example URLs render as Coming soon. Both entry pages validate input locally, clear it and show a store button. Sign-in occurs inside the app.
-- The old local projects database remains separate. The hosted project list starts empty. For approved public job briefs only, populate api/jobs.json with objects containing id, trade, area and description. Do not publish contact details. The preview server uses its legacy local board. Neither server saves new messages in SQLite.
-- Confirm business status, coverage, verification, cancellation and privacy practices with the founders and legal adviser. The corporate name is marked proposed. The screenshots have redactions and the trade pictures are illustrative.
+Open http://127.0.0.1:8192/ for a production layout preview. It deliberately disables outbound mail. For offline browsing use the root index.html. For development with the Python mail endpoint use python3 serve.py --port 8191 and open http://127.0.0.1:8191/ instead.
 
-## Hosting and email
+## Deployment
 
-Use the MistriPro folder as the Vercel project root. The included vercel.json builds the static pages to public and uses Python endpoints under api. Connect www.mistriproind.com with HTTPS and redirect the bare domain to it. For another domain update source/seo.cjs, source/links.json and the allowed origins in api/contact.py. Keep domain and key configuration outside the public directory.
+1. Set the hosting project root to MistriPro. Vercel configuration builds with node source/publish.cjs, serves public and includes server functions from api. On another host, serve public with extensionless routes, route index to /, preserve query parameters, use a real 404 status for missing routes and connect /api/contact and /api/jobs separately. A static upload alone cannot send mail.
+2. Use https://www.mistriproind.com as the canonical host. Preserve HTTPS and redirect the bare domain to www. If changing hosts update source/seo.cjs, source/publish.cjs, source/links.json and the allowed origins in api/contact.py. Confirm the live contact backend before replacing an existing deployment.
+3. Verify mistriproind.com and its sending DNS records with Resend. Set RESEND_API_KEY privately on the server and rate-limit POST /api/contact on the host. Confirm support@mistriproind.com accepts mail. The API sends plain text to that fixed address using the sender’s email as Reply-To. No keys are included. Missing credentials return HTTP 503. Test with an authorised enquiry and confirm actual receipt before going live.
+4. The Google Play package URL returned a missing page during review. App enquiries are enabled instead. When the public listing is confirmed, update play and set storeLive to true in source/links.json. Rebuild and test the buttons and both entry paths on Android. The website clears the email or phone entry locally and does not authenticate users. Set official social URLs when available. Example URLs show Coming soon.
+5. Confirm proposed incorporation status, enterprise details, consent and identity verification practices, refund terms, coverage and privacy statements before publishing. Have the terms reviewed against actual app operations. Screenshots are redacted. Trade images illustrate work and do not represent live workers. Project examples are labelled. Only add approved public job briefs to api/jobs.json using id, trade, area and description.
+6. Follow SEO.md for the search launch plan. The live sitemap had 15 pages at review. This build has 19. No changes have been deployed externally.
 
-Verify mistriproind.com with Resend, enable its sending DNS records, check that the support inbox receives email, then add RESEND_API_KEY as a private server environment variable and redeploy. Apply a hosting rate limit to POST /api/contact. The form sends plain text only to support@mistriproind.com with the visitor as Reply-To. No keys ship in this package. A missing key returns 503. Confirm acceptance and inbox delivery with an authorised test after setup. Email support links open the visitor’s mail app.
+## Editing and QA
+
+Edit source/build.cjs, content.cjs, sections.cjs, navigation.cjs, guides.cjs and local.cjs under source. Search markup is in source/seo.cjs. release.css contains mobile and motion refinements. performance.js loads scene.js near a 3D element. The editable Three.js entry is source/live.js. Run node source/publish.cjs after editing. This checks local resources, anchors, heading and ID uniqueness, sitemap pages, structured data and canonical links.
+
+To repeat the responsive checks locally, copy tests/qa.js and tests/qa.html to public temporarily. Run the production preview and visit /qa.html on port 8192. It exercises 19 pages across 16 widths, menu controls, the current app enquiry flow, trade search, contact binding and radar controls. A clean run ends in Testing DONE 304. The next production build removes the temporary test files. This is simulated viewport testing, not a physical device lab. Recheck on a real iPhone and Android device after deployment.

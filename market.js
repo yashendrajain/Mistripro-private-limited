@@ -1,5 +1,5 @@
 ;(()=>{
-  const request='contact?topic=Project%20enquiry'
+  const request='contact.html?topic=Project%20enquiry'
   const skill=document.querySelector('#skill')
   if(skill){
     const examples=all('[data-skill]'), more=$('#more')
@@ -9,12 +9,6 @@
     }
     more.onclick=()=>{examples.forEach(e=>e.hidden=false);more.hidden=true}
   }
-  all('.trades div').forEach(el=>{
-    const a=document.createElement('a')
-    a.href=request+'&skill='+encodeURIComponent(el.textContent)+'#write'
-    a.textContent=el.textContent+' ↗'
-    el.lastChild.replaceWith(a)
-  })
   if(page==='contact'){
     const topic=$('form').elements.topic
     const templates={
@@ -41,7 +35,7 @@
         field.oninput=()=>data[name]=field.value
         label.append(field);panel.append(label)
       }
-      $('textarea').placeholder=topic.value==='Worker registration'?'Describe a recent job. Our team will follow up about photos and references.':'Describe what you need and when.'
+      $('textarea').placeholder=topic.value==='App access'?'Tell us your city and whether you want to hire or find work.':topic.value==='Worker registration'?'Describe a recent job. Our team will follow up about photos and references.':'Describe what you need and when.'
     }
     topic.onchange()
     if(params.get('crew'))$('textarea').value=params.get('crew').slice(0,1200)
@@ -97,7 +91,7 @@
       article.querySelector('small').textContent=job.area
       article.querySelector('h3').textContent=job.trade
       article.querySelector('p').textContent=job.description
-      article.querySelector('a').href='contact?topic=Worker%20registration&skill='+encodeURIComponent(job.trade)+'&crew='+encodeURIComponent('I am interested in project #'+job.id+' in '+job.area+'. ')+'#write'
+      article.querySelector('a').href='contact.html?topic=Worker%20registration&skill='+encodeURIComponent(job.trade)+'&crew='+encodeURIComponent('I am interested in project #'+job.id+' in '+job.area+'. ')+'#write'
       grid.append(article)
     }
     search.oninput=()=>{

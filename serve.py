@@ -51,7 +51,7 @@ class Handler(SimpleHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path=='/api/jobs':
             return self.reply([dict(r) for r in db.execute('SELECT * FROM jobs ORDER BY id DESC')])
-        if re.fullmatch(r'/[a-z]+',path):
+        if re.fullmatch(r'/[a-z-]+',path):
             path+='.html'
             self.path=path
         if path!='/' and not re.fullmatch(r'/(assets/)?[a-zA-Z0-9_.-]+\.(html|xml|png|jpg|css|js|webp|svg|woff2|txt)',path):

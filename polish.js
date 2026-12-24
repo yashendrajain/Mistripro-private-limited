@@ -18,7 +18,12 @@
    next.innerHTML='<h3>Continue in the app</h3><p>Install MistriPro, then choose '+page+' and sign in there. Your details have been cleared from this page.</p><a class="btn">Continue to Google Play ↗</a> <button class="plain" type="button">Back</button>'
    role.after(next)
    const link=next.querySelector('a')
-   link.href=role.action
+   if(role.hasAttribute('data-enquiry')){
+    next.querySelector('h3').textContent='Ask about Android access'
+    next.querySelector('p').textContent='Contact the team to check availability for your area. Your entry has been cleared. Only the details you submit on the contact form will be sent.'
+    link.href=role.action.replace('#write','?topic=App%20access#write')
+    link.textContent='Contact the team ↗'
+   }else link.href=role.action
    link.focus()
    next.querySelector('button').onclick=()=>{next.remove();role.hidden=false;input.focus()}
   }

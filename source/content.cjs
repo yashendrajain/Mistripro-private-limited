@@ -40,7 +40,7 @@ exports.terms=[
  ['Changes and rights','Review the terms shown at the time of your booking. Website guidance may change as app features evolve. Nothing here limits rights that cannot be excluded under applicable law.']]
 exports.privacy=[
  ['Cookie choices','We remember your cookie decision for up to six months. Accepting preferences also lets this browser remember your last trade category for up to 30 days. Necessary only removes that preference. Reopen Cookie settings in the footer at any time.'],
- ['Browser storage','Session storage keeps the opening animation from repeating on every visit in a tab. Closing the tab normally ends that session. Blocking browser storage may cause the introduction or cookie prompt to reappear.'],
+ ['Browser storage','Page transitions do not require cookies. Blocking cookies may cause the cookie prompt to reappear and prevents the website from remembering your trade filter.'],
  ['Site photos and location','This website uses illustrative map pins. Enter a locality instead of a full residential address in an enquiry. Before sharing a job photo in the app, remove faces, documents and details unrelated to the task.'],
  ['Service providers','The web host processes requests to serve pages. The email delivery service and support inbox process submitted enquiries so the team can respond. Google Play handles store visits under its own privacy terms.'],
  ['Security and reporting','Do not include government IDs, payment credentials or one-time codes in messages. If you suspect unauthorised use, choose Privacy on the contact form and describe what happened without repeating the sensitive information.'],

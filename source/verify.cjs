@@ -1,7 +1,7 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
 const pages=fs.readdirSync('.').filter(f=>f.endsWith('.html'))
-assert.equal(pages.length,15)
+assert.equal(pages.length,15+require("./guides.cjs").length)
 let count=0
 for(const name of pages){
  const page=fs.readFileSync(name,'utf8')
@@ -11,8 +11,7 @@ for(const name of pages){
  for(const [,link] of page.matchAll(/\s(?:href|src)="([^"]*)"/g)){
   if(/^(https?:|mailto:|tel:)/.test(link))continue
   const [path,id]=link.split('#')
-  const raw=path.split('?')[0]||name
-  const file=fs.existsSync(raw)?raw:(fs.existsSync(raw+'.html')?raw+'.html':raw)
+  const file=path.split('?')[0]||name
   assert.ok(fs.existsSync(file),name+' missing '+link)
   if(id)assert.ok(fs.readFileSync(file,'utf8').includes('id="'+id+'"'),name+' missing target '+link)
   count++

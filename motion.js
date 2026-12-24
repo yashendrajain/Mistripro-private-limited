@@ -22,11 +22,18 @@
  window.addEventListener('pageshow',e=>{if(e.persisted)setMenu(false)})
  const splash=$('.splash')
  if(splash){
-   try{
-     if(sessionStorage.getItem('mp-intro')||location.hash)splash.remove()
-     else sessionStorage.setItem('mp-intro','1')
-   }catch{}
-   splash.onanimationend=e=>{if(e.target===splash)splash.remove()}
+   const finish=()=>splash.remove()
+   if(reduced||matchMedia('print').matches)finish()
+   else {
+     splash.addEventListener('animationend',e=>{if(e.target===splash)finish()})
+     setTimeout(finish,1600)
+     window.addEventListener('pageshow',e=>{
+       if(!e.persisted)return
+       const replay=splash.cloneNode(true)
+       document.body.prepend(replay)
+       setTimeout(()=>replay.remove(),950)
+     })
+   }
  }
  if(reduced||!('IntersectionObserver' in window)){
    all('footer,.bend,.rolegrid article').forEach(el=>el.classList.add('seen','in'))
