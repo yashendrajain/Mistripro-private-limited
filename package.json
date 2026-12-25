@@ -1,0 +1,12 @@
+{
+  "name": "mistripro-web",
+  "private": true,
+  "scripts": {
+    "build": "node source/publish.cjs",
+    "test": "node source/verify.cjs && node tests/release.cjs",
+    "preview": "python3 source/preview.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

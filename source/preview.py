@@ -19,6 +19,12 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write((root/'api/jobs.json').read_bytes())
             return
+        if path=='/api/reviews':
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.end_headers()
+            self.wfile.write(b'{}')
+            return
         if re.fullmatch('/[a-z-]+',path):self.path=path+'.html'
         if not Path(self.translate_path(self.path)).exists():
             self.send_response(404)
