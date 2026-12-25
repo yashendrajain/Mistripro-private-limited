@@ -136,3 +136,34 @@ header:has(#drawer[aria-hidden=false]){background:white}
  .fix{position:static}
 }
 .jumpLinks .menuDownload{grid-column:1/-1;display:flex;align-items:center;justify-content:center;background:#141414;color:white;border-radius:30px;font-size:16px;letter-spacing:-.02em;min-height:46px;margin-top:8px}.jumpLinks .menuDownload:hover{background:#cc0808;color:white}
+/* Minimal micro-interactions */
+:is(.btn,.plain,.filters button,.switch button,.tabs button,.counter button,.cookies button,#menu,.circle){
+ transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .22s ease,color .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+:is(.btn,.filters button,.switch button,.tabs button,.counter button,.cookies button,#menu,.circle):active{transform:scale(.965)}
+:is(.btn,.plain) svg{transition:transform .28s cubic-bezier(.22,1,.36,1)}
+:is(.btn,.plain):hover svg{transform:translate(2px,-2px)}
+#nav a{position:relative}
+#nav a::after{
+ content:'';position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:#db0001;
+ transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,1,.36,1);
+}
+#nav a:hover::after,#nav a[aria-current="page"]::after{transform:scaleX(1)}
+:is(.tile,.localGuides a,.founders article,.feeBox){
+ transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s cubic-bezier(.22,1,.36,1),border-color .25s ease;
+}
+:is(.tile,.localGuides a,.founders article):hover{
+ transform:translateY(-3px);box-shadow:0 12px 30px rgba(20,12,8,.08);
+}
+details summary{cursor:pointer;transition:color .2s ease}
+details summary:hover{color:#db0001}
+details[open]>p{animation:mpFade .26s cubic-bezier(.22,1,.36,1) both}
+.line{transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s ease}
+.line:hover{transform:translateX(4px);border-color:#db000140}
+:is(a,button,summary,input,select,textarea):focus-visible{
+ outline:2px solid #db0001;outline-offset:3px;
+}
+@keyframes mpFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ :is(.btn,.plain,.tile,.localGuides a,.founders article,.line,#nav a::after,details[open]>p){transition:none!important;animation:none!important;transform:none!important}
+}
