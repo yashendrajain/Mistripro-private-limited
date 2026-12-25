@@ -69,6 +69,8 @@ Allow: /mason-in-surat
 Allow: /plumber-in-surat
 Allow: /electrician-in-surat
 Allow: /carpenter-in-surat
+Allow: /painter-in-surat
+Allow: /welder-in-surat
 
 # Sitemap
 Sitemap: https://www.mistriproind.com/sitemap.xml
@@ -93,3 +95,5 @@ Sitemap: https://www.mistriproind.com/sitemap.xml
 # https://www.mistriproind.com/plumber-in-surat
 # https://www.mistriproind.com/electrician-in-surat
 # https://www.mistriproind.com/carpenter-in-surat
+# https://www.mistriproind.com/painter-in-surat
+# https://www.mistriproind.com/welder-in-surat

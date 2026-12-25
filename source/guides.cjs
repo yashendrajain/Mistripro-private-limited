@@ -120,4 +120,64 @@ module.exports = [
     guide: 'materials',
     related: 'Decide who brings the materials',
   },
+  {
+    slug: 'painter-in-surat',
+    name: 'Painter',
+    trade: 'Wall painter',
+    pic: 'plans',
+    alt: 'Room preparation and interior painting plan',
+    title: 'Find a painter in Surat for homes and offices',
+    description:
+      'Hiring a wall painter in Surat? Measure rooms, compare putty and primer coats, and confirm material brands before starting interior or exterior painting.',
+    intro:
+      'A fresh coat of paint lasts as long as the preparation underneath it. Tell the painter about damp patches, old flaking layers and furniture inside the room before quoting.',
+    steps: [
+      [
+        'Measure surfaces accurately',
+        'Note the room count, ceiling height and whether doors, grills or balconies are included. Take photos of damp spots or peeling paint near windows and bathrooms.',
+      ],
+      [
+        'Compare the full system',
+        'Ask how many coats of putty, primer and topcoat are quoted. Agree whether you are supplying paint tins, rollers and masking tape or paying a material-included rate.',
+      ],
+      [
+        'Plan drying and cleanup',
+        'Confirm how floors, switches and cupboards will be covered, how long rooms need to stay ventilated, and how leftover paint will be labelled for future touch-ups.',
+      ],
+    ],
+    sample:
+      'We need two bedrooms and the living room repainted in Surat (Adajan). One wall has mild flaking near the window. Please quote for putty touch-up, one primer coat and two emulsion coats, labour only.',
+    guide: 'materials',
+    related: 'Decide who brings the materials',
+  },
+  {
+    slug: 'welder-in-surat',
+    name: 'Welder',
+    trade: 'Welder & fabricator',
+    pic: 'crew',
+    alt: 'Skilled welding and fabrication team at a work site',
+    title: 'Find a welder or fabricator in Surat for gates and grills',
+    description:
+      'Book a welder or metal fabricator in Surat for window grills, balcony railings, gate repairs or steel frames. Learn how to share dimensions and finish details.',
+    intro:
+      'Small hinge repairs and new steel fabrication need different equipment. Share the metal type, thickness and whether power access is available near the installation spot.',
+    steps: [
+      [
+        'Share measurements and photos',
+        'Sketch or measure the height, width and mounting points for gates, grills or sheds. Include a photo of broken hinges or rusted sections if you need a repair.',
+      ],
+      [
+        'Specify gauge and finish',
+        'Confirm steel pipe thickness, joint grinding, anti-rust primer and final paint finish. Agree on whether fabrication happens at the workshop or on site.',
+      ],
+      [
+        'Check alignment before handover',
+        'Verify smooth latch movement, clean welds without sharp edges, firm wall anchoring and cleared metal scraps before closing the job.',
+      ],
+    ],
+    sample:
+      'One steel main-gate hinge has cracked in Surat (Vesu) and the gate drags along the floor. Power outlet is available near the parking area. Please inspect on site and quote for weld repair and anti-rust touch-up.',
+    guide: 'handover',
+    related: 'Review the work before handover',
+  },
 ]

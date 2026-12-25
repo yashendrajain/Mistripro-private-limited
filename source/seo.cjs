@@ -76,6 +76,7 @@ const aiBots = [
 const priorityMap = {
   index: '1.0', mistripro: '0.9', projects: '0.8', customer: '0.8', worker: '0.8',
   'mason-in-surat': '0.8', 'plumber-in-surat': '0.8', 'electrician-in-surat': '0.8', 'carpenter-in-surat': '0.8',
+  'painter-in-surat': '0.8', 'welder-in-surat': '0.8',
   about: '0.7', team: '0.7', blog: '0.7', contact: '0.7', links: '0.6',
   brand: '0.5', registration: '0.5', privacy: '0.4', terms: '0.4', copyright: '0.4',
 }
@@ -84,6 +85,7 @@ const freqMap = {
   index: 'weekly', mistripro: 'weekly', projects: 'weekly', blog: 'weekly',
   customer: 'monthly', worker: 'monthly', about: 'monthly', team: 'monthly', contact: 'monthly', links: 'monthly',
   'mason-in-surat': 'monthly', 'plumber-in-surat': 'monthly', 'electrician-in-surat': 'monthly', 'carpenter-in-surat': 'monthly',
+  'painter-in-surat': 'monthly', 'welder-in-surat': 'monthly',
   brand: 'yearly', registration: 'yearly', privacy: 'yearly', terms: 'yearly', copyright: 'yearly',
 }
 
@@ -172,6 +174,28 @@ module.exports = (page, label, pages) => {
   })
   graph[1].isPartOf = { '@id': base + '#site' }
   graph[1].inLanguage = 'en-IN'
+  if (page === 'index') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How much does MistriPro charge to connect with a worker in Surat?',
+          acceptedAnswer: { '@type': 'Answer', text: 'MistriPro charges a flat ₹99 connection fee to connect you with a skilled worker in Surat. You agree on labour and material costs directly with the worker.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Which skilled trades are available on MistriPro in Surat?',
+          acceptedAnswer: { '@type': 'Answer', text: 'MistriPro covers 26 trades including masons (raj mistri), plumbers, electricians, furniture and shuttering carpenters, painters, welders, tile workers, plastering workers and helpers across Adajan, Vesu, Varachha, Katargam, Pal, City Light, Udhna and Piplod.' },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I search in Hindi, Gujarati or Hinglish (like Surat me plumber)?',
+          acceptedAnswer: { '@type': 'Answer', text: 'Yes. MistriPro supports English, Hindi, Gujarati, Marathi and common Hinglish terms such as raj mistri, Surat me plumber, electrician near me and carpenter.' },
+        },
+      ],
+    })
+  }
   if (guide) {
     graph.push({
       '@type': 'BreadcrumbList',
@@ -190,6 +214,21 @@ module.exports = (page, label, pages) => {
       image,
       author: { '@id': org['@id'] },
       publisher: { '@id': org['@id'] },
+    })
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: `How do I hire a ${guide.name.toLowerCase()} in Surat with MistriPro?`,
+          acceptedAnswer: { '@type': 'Answer', text: `Download MistriPro on Android, choose ${guide.trade}, pick your Surat locality (Adajan, Vesu, Varachha, Katargam, Pal, City Light, Udhna or Piplod) and pay the ₹99 connection fee to discuss scope and price directly.` },
+        },
+        {
+          '@type': 'Question',
+          name: `Are labour and material charges decided directly with the ${guide.name.toLowerCase()}?`,
+          acceptedAnswer: { '@type': 'Answer', text: `Yes. After connecting on MistriPro for ₹99, you agree on the job scope, labour charges and material supply directly with the ${guide.name.toLowerCase()}.` },
+        },
+      ],
     })
   }
   return `<meta name="robots" content="index,follow,max-image-preview:large"><meta name="keywords" content="${kw}"><meta property="og:locale" content="en_IN"><meta property="og:site_name" content="MistriPro"><meta property="og:image:alt" content="${alt}"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc[page]}"><meta name="twitter:image" content="${image}"><title>${title}</title><meta name="description" content="${desc[page]}"><link rel="canonical" href="${url(page)}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc[page]}"><meta property="og:url" content="${url(page)}"><meta property="og:type" content="${guide ? 'article' : 'website'}" ><meta property="og:image" content="${image}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>`
