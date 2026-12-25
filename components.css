@@ -21,56 +21,80 @@
 }
 .sponsor-card {
   display: grid;
-  grid-template-columns: minmax(180px, 280px) 1fr;
-  gap: clamp(20px, 3vw, 40px);
+  grid-template-columns: 240px 1fr;
+  gap: clamp(24px, 4vw, 48px);
   align-items: center;
-  padding: clamp(20px, 2.6vw, 32px);
-  border-radius: 24px;
-  border: 1px solid #ede9e3;
-  background: #fffefa;
+  padding: clamp(20px, 2.5vw, 28px);
+  border-radius: 26px;
+  border: 1px solid #ece6dd;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(24, 16, 10, 0.04);
   margin-top: 16px;
 }
 .portrait.sponsor {
-  background: white;
-  border: 1px solid #ede9e3;
-  border-radius: 18px;
-  aspect-ratio: 4/5;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f3eee6 100%);
+  border: none;
+  border-radius: 20px;
+  aspect-ratio: 4/4.6;
   overflow: hidden;
   position: relative;
+  padding: 18px 12px 0;
+  box-sizing: border-box;
+  width: 100%;
 }
 .portrait.sponsor img {
-  inset: 0;
+  position: static;
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: contain;
   object-position: center bottom;
   transform: none;
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) saturate(0.92);
 }
 .sponsor-card small {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--blue);
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: 700;
+  font-size: 12px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  background: #fdf2f0;
+  border: 1px solid #f5d6d2;
+  padding: 6px 12px;
+  border-radius: 999px;
 }
 .sponsor-card h3 {
-  margin: 8px 0 10px;
-  font-size: clamp(22px, 2.4vw, 32px);
+  margin: 14px 0 10px;
+  font-size: clamp(24px, 2.6vw, 34px);
   letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: #12100e;
 }
 .sponsor-card p {
   margin: 0;
   color: var(--muted, #57524c);
-  max-width: 48ch;
-  line-height: 1.55;
+  max-width: 52ch;
+  line-height: 1.6;
+  font-size: clamp(15px, 1.1vw, 17px);
 }
 @media (max-width: 700px) {
   .sponsor-card {
     grid-template-columns: 1fr;
-    text-align: left;
+    gap: 20px;
+    padding: 18px;
   }
   .portrait.sponsor {
-    max-width: 260px;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4/4.4;
+    padding: 18px 18px 0;
+  }
+  .sponsor-card h3 {
+    font-size: 24px;
   }
 }
 .device .glass {
