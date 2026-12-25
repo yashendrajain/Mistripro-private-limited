@@ -3,7 +3,22 @@
   "trailingSlash": false,
   "buildCommand": "node source/publish.cjs",
   "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(?<subdomain>.*)\\.vercel\\.app" }],
+      "destination": "https://www.mistriproind.com/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(?<subdomain>.*)\\.vercel\\.app" }],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
