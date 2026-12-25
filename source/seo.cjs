@@ -10,7 +10,7 @@ const desc = {
     'Download MistriPro for Android. Explore 26 trades, check worker availability, plan a crew and see how the ₹99 connection fee works.',
   projects:
     'Plan construction and home repair work in Surat. Browse example projects by trade and share your crew requirements.',
-  team: 'Meet MistriPro co-founders Jatin Jain and Vipin Jain and contact the team about worker registration, product feedback and partnerships.',
+  team: 'Meet MistriPro founder Jatin Jain and co-founder Vipin Jain and contact the team about worker registration, product feedback and partnerships.',
   about:
     'Discover why MistriPro started in Surat and how our local worker marketplace connects households, tradespeople and contractors.',
   contact:
@@ -50,7 +50,7 @@ const pageKeywords = {
   mistripro: ['download MistriPro Android', 'Google Play MistriPro', '26 construction trades'],
   projects: ['construction projects Surat', 'crew requirement planner', 'home renovation quote'],
   about: ['about MistriPro', 'Surat startup', 'local workforce mission'],
-  team: ['Jatin Jain MistriPro', 'Vipin Jain MistriPro', 'MistriPro co-founders'],
+  team: ['Jatin Jain MistriPro', 'Vipin Jain MistriPro', 'MistriPro founder and co-founder'],
   contact: ['contact MistriPro', 'support@mistriproind.com', 'worker registration help'],
   blog: ['hiring mason guide', 'construction tips India', 'home repair checklist'],
   customer: ['customer booking app', 'book plumber electrician Surat'],
