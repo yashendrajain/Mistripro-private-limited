@@ -126,13 +126,19 @@ module.exports = ({ pages, heading, icon, intro, link, list, questions, data, lo
       'registration',
       '<a href="#record" class="btn">View the record ↓</a>',
     ) +
-    `<section class="wrap block split" id="record"><div>${heading('Government of India', 'Udyam registration')}<p>The Ministry of Micro, Small and Medium Enterprises records MISTRIPRO as a micro enterprise in services for 2026–27.</p><p>This summary shows the public details of the Udyam certificate. You can check the record through the official portal below.</p></div><div class="record"><small>Registration summary · MSME</small><h3>MISTRIPRO</h3><dl>${[
+    `<section class="wrap block split" id="record"><div>${heading('Government of India', 'Udyam registration')}<p>The Ministry of Micro, Small and Medium Enterprises records MISTRIPRO as a micro enterprise in services for 2026–27.</p><p>This summary shows the public details from the Udyam certificate printed on 25 December 2026. Sensitive tax, bank and personal contact fields are intentionally omitted. You can verify the record directly on the official portal below.</p></div><div class="record"><small>Registration summary · MSME</small><h3>MISTRIPRO</h3><dl>${[
       ['Udyam number', 'UDYAM-RJ-23-0034341'],
-      ['Enterprise type', 'Micro'],
+      ['Organisation type', 'Private Limited Company'],
+      ['Enterprise type', 'Micro (2026–27)'],
       ['Major activity', 'Services'],
-      ['NIC code', '63122'],
-      ['Enterprise registration', '1 December 2026'],
-      ['Udyam registration', '18 December 2026'],
+      ['Owner / Representative', 'Jatin Jain'],
+      ['NIC code (5-digit)', '63122 — Operation of other websites that act as portals to the Internet'],
+      ['NIC 2-digit / 4-digit', '63 - Information service activities · 6312 - Web portals'],
+      ['Date of incorporation', '1 December 2026'],
+      ['Udyam registration date', '18 December 2026'],
+      ['Official address', 'Sankar Aata Chakki Ke Paas, Behind Manju Palace, Hindaun City, Karauli, Rajasthan – 322230'],
+      ['District Industries Centre', 'Karauli (Rajasthan)'],
+      ['MSME-DFO', 'Jaipur (Rajasthan)'],
     ]
       .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`)
       .join(
