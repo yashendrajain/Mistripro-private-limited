@@ -122,7 +122,7 @@ module.exports = ({ pages, heading, icon, intro, link, list, questions, data, lo
     intro(
       'Certificates & licences',
       'Enterprise <span>records.</span>',
-      'The government registration below is issued in the name MISTRIPRO. MistriPro Private Limited is a proposed name. Company incorporation is pending.',
+      'The government MSME registration below is issued in the name MISTRIPRO.',
       'registration',
       '<a href="#record" class="btn">View the record ↓</a>',
     ) +
@@ -163,7 +163,7 @@ module.exports = ({ pages, heading, icon, intro, link, list, questions, data, lo
       ],
       [
         'Does this confirm incorporation?',
-        'No. This record names MISTRIPRO only. The proposed private limited company has not yet been registered.',
+        'No. This record is an MSME (Udyam) registration issued in the name MISTRIPRO.',
       ],
       [
         'Where are other licences listed?',

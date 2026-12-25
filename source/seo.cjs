@@ -5,7 +5,7 @@ const guides = require('./guides.cjs')
 const desc = {
   ...Object.fromEntries(guides.map((g) => [g.slug, g.description])),
   index:
-    'Find local masons, plumbers, electricians and more in Surat. MistriPro connects you with skilled workers for ₹99 for repairs and contract work.',
+    'Book plumbers, electricians, masons and carpenters in Surat. ₹99 connection fee on MistriPro.',
   mistripro:
     'Download MistriPro for Android. Explore 26 trades, check worker availability, plan a crew and see how the ₹99 connection fee works.',
   projects:
@@ -118,7 +118,7 @@ module.exports = (page, label, pages) => {
   }
   const title =
     ({
-      index: 'Find skilled workers in Surat',
+      index: 'Find Skilled Workers in Surat',
       mistripro: 'Download the MistriPro app for Android',
       projects: 'Construction and repair projects in Surat',
       blog: 'Hiring and construction guides',
@@ -132,6 +132,7 @@ module.exports = (page, label, pages) => {
     '@id': base + '#org',
     name: 'MistriPro',
     url: base,
+    email: 'support@mistriproind.com',
     logo: base + 'assets/favicon.webp',
     areaServed: ['Surat, Gujarat', 'India'],
   }
