@@ -38,7 +38,8 @@
   aspect-ratio: 4/4.5;
   overflow: hidden;
   position: relative;
-  padding: 0;
+  padding: 14px 0 0;
+  box-sizing: border-box;
   width: 100%;
 }
 .portrait.sponsor img {
@@ -47,15 +48,19 @@
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 8%;
-  transform: scale(1.12);
-  transform-origin: center 14%;
+  object-position: center top;
+  transform: scale(1.04);
+  transform-origin: center top;
   mix-blend-mode: multiply;
   filter: contrast(1.06) brightness(1.03) saturate(0.86);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sponsor-card:hover .portrait.sponsor img {
-  transform: scale(1.16);
+  transform: scale(1.08);
+}
+.sponsor-body > * {
+  opacity: 1 !important;
+  transform: none !important;
 }
 .sponsor-body {
   display: flex;
@@ -116,7 +121,7 @@
     width: 100%;
     max-width: 100%;
     aspect-ratio: 4/4.2;
-    padding: 0;
+    padding: 14px 0 0;
   }
   .sponsor-card h3 {
     font-size: 24px;
