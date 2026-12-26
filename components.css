@@ -32,13 +32,13 @@
   margin-top: 16px;
 }
 .portrait.sponsor {
-  background: radial-gradient(circle at 50% 28%, #ffffff 0%, #f2ece3 100%);
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f4efe7 100%);
   border: 1px solid #eee7dd;
   border-radius: 22px;
-  aspect-ratio: 4/4.5;
+  aspect-ratio: 4/4.6;
   overflow: hidden;
   position: relative;
-  padding: 14px 0 0;
+  padding: 16px 0 0;
   box-sizing: border-box;
   width: 100%;
 }
@@ -49,14 +49,13 @@
   display: block;
   object-fit: cover;
   object-position: center top;
-  transform: scale(1.04);
-  transform-origin: center top;
+  transform: none;
   mix-blend-mode: multiply;
-  filter: contrast(1.06) brightness(1.03) saturate(0.86);
+  filter: none;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sponsor-card:hover .portrait.sponsor img {
-  transform: scale(1.08);
+  transform: scale(1.03);
 }
 .sponsor-body > * {
   opacity: 1 !important;
